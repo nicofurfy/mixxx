@@ -46,8 +46,8 @@
       <!-- general -->
       <attribute persist="true" config_key="[Skin],show_4decks">0</attribute>
       <attribute persist="true" config_key="[Skin],show_hotcues">1</attribute>
-      <attribute persist="true" config_key="[Skin],show_8_hotcues">1</attribute>
-      <attribute persist="true" config_key="[Skin],show_intro_outro_cues">1</attribute>
+      <attribute persist="true" config_key="[Skin],show_8_hotcues">0</attribute>
+      <attribute persist="true" config_key="[Skin],show_intro_outro_cues">0</attribute>
       <attribute persist="true" config_key="[Skin],show_loop_controls">1</attribute>
       <attribute persist="true" config_key="[Skin],show_beatjump_controls">1</attribute>
       <attribute persist="true" config_key="[Skin],show_spinnies">1</attribute>
@@ -62,7 +62,7 @@
       <!-- Full deck -->
       <attribute persist="true" config_key="[Skin],show_rate_controls">1</attribute>
       <attribute persist="true" config_key="[Skin],show_rate_control_buttons">1</attribute>
-      <attribute persist="true" config_key="[Skin],show_beatgrid_controls">1</attribute>
+      <attribute persist="true" config_key="[Skin],show_beatgrid_controls">0</attribute>
       <!-- Compact deck -->
       <attribute persist="true" config_key="[Skin],show_rate_controls_compact">1</attribute>
       <attribute persist="true" config_key="[Skin],show_loop_controls_compact">1</attribute>
@@ -122,6 +122,150 @@
   </manifest>
 
   <Schemes>
+    <Scheme>
+      <Name>Neon</Name>
+      <!-- Mix any of the existing button, knob, slider or style theme subsets.
+        The button templates for example link to skins:LateNight/BtnTheme/buttons/btn_...
+
+        BtnScheme     borders / background images for pushbuttons, spinboxes,
+                      effect selector, AutoDJ fade mode selector.
+                      If 'BtnSize' variable is undefined it links to transparent
+                      dummy icons like btn_embedded__active.svg
+              Note:   Icons for buttons that have images set in xml already are set
+                      in the respective style-[theme].qss
+        KnobScheme    guess what
+        SliderScheme  ...exactly!
+        StyleScheme   icons & backgrounds for library, splitters, spinnies,
+                      VU meter, default cover art etc. -->
+      <LaunchImageStyle>
+        LaunchImage {
+          background-color: #0c0d10;
+        }
+        QLabel {
+          image: url(skins:LateNight/neon/style/mixxx_logo.svg);
+          padding: 0;
+          margin: 0px 2px 0px 2px;
+          border: none;
+          min-width: 160px;
+          max-width: 160px;
+          min-height: 40px;
+          max-height: 40px;
+        }
+        QProgressBar {
+          background: url(skins:LateNight/neon/style/progressbar_bg.svg);
+          border: none;
+          min-width: 164px;
+          max-width: 164px;
+          min-height: 5px;
+          max-height: 5px;
+        }
+        QProgressBar::chunk {
+          background: url(skins:LateNight/neon/style/progressbar.svg);
+        }
+      </LaunchImageStyle>
+
+      <Style src="skins:LateNight/style_neon.qss"/>
+
+      <SetVariable name="BtnScheme">neon</SetVariable>
+      <SetVariable name="KnobScheme">neon</SetVariable>
+      <SetVariable name="SliderScheme">neon</SetVariable>
+      <SetVariable name="StyleScheme">neon</SetVariable>
+
+      <!-- Waveform & Overview colors -->
+      <!-- This is a hack to have a grey background in empty decks.
+          When a track is loaded the bg gets darker for better contrast -->
+      <SetVariable name="BgColorOverview_12">#12151c</SetVariable>
+      <SetVariable name="BgColorOverview_34">#12151c</SetVariable>
+      <SetVariable name="BgColorOverview_SamPre">rgba(12, 13, 16, 20)</SetVariable>
+      <SetVariable name="BgColorWaveform_12">#0a0c11</SetVariable>
+      <SetVariable name="BgColorWaveform_34">#0a0c11</SetVariable>
+      <SetVariable name="SignalColor_12">#19d3ef</SetVariable>
+      <SetVariable name="SignalColor_34">#ff3dbb</SetVariable>
+
+      <!-- Only named colors are accepted, see w3 color chart
+          https://www.w3.org/wiki/CSS/Properties/color/keywords -->
+      <SetVariable name="SignalHighColor">mediumblue</SetVariable><!-- #0000cd -->
+      <SetVariable name="SignalMidColor">darkgreen</SetVariable><!-- #00707d -->
+      <SetVariable name="SignalLowColor">orangered</SetVariable><!-- #ff1aab -->
+
+      <SetVariable name="DimBrightThresholdOverview">127</SetVariable>
+      <SetVariable name="DimBrightThresholdWaveform">105</SetVariable>
+      <SetVariable name="DimBrightThresholdHotcueBtn">105</SetVariable>
+      <!-- When dragging a hotcue button in order to swap hotcues, the entire
+           widget rect is used for the dnd cursor but the margin is not considered.
+           '1' cuts off the colored overlap. -->
+      <SetVariable name="DndRectMarginHotcueBtn">1</SetVariable>
+
+      <SetVariable name="AxesColor">#5b6478</SetVariable>
+      <SetVariable name="BeatColor">#5b6478</SetVariable>
+      <SetVariable name="PlayPosColor">#ffffff</SetVariable>
+      <SetVariable name="CueColor">#ff3dbb</SetVariable>
+      <SetVariable name="LoopColor">#19d3ef</SetVariable>
+      <SetVariable name="IntroOutroColor">#12bddc</SetVariable>
+      <SetVariable name="PlayedOverlayColor">#dd111216</SetVariable>
+      <SetVariable name="EndOfTrackColor">#ff3b3b</SetVariable>
+      <SetVariable name="SlipBorderOutlineColor">#ff09a5</SetVariable>
+      <SetVariable name="PassthroughLabelColor">#c41483</SetVariable>
+      <SetVariable name="OverviewFontSizeDeck">13</SetVariable>
+      <SetVariable name="OverviewFontSizeDeckMini">11</SetVariable>
+      <SetVariable name="OverviewFontSizeSampler">10</SetVariable>
+      <SetVariable name="OverviewFontSizePreview">9</SetVariable>
+
+      <!-- Set the button icons used by templates in LateNight/controls/button...xml
+           There, those border icons are stacked on top of the additional icons set in css.
+           Other buttons that use text (like vinyl controls and Fx assign button) are styled
+           in css via
+              border-width: 2px;
+              border-image: url(skins:LateNight/path/to/btn_icon.svg) 2 2 2 2;
+        Example themes: (in PaleMoon only the embedded style is used)
+        * elevated: domed buttons that stand out, with a 3D border and a drop shadow
+        * embedded: slightly domed buttons that seem leveled with surface and a surrounding groove
+       -->
+      <!-- Buttons in top-level containers like mixer, rate controls, collapsed FxUnits etc. -->
+      <SetVariable name="TopRegion_BtnType">embedded</SetVariable>
+      <!-- Buttons in subregions like transport row, mic/aux units etc. -->
+      <SetVariable name="SubRegion_BtnType">embedded</SetVariable>
+
+      <!-- Knob settings -->
+      <SetVariable name="PotiMinAngle">-130</SetVariable>
+      <SetVariable name="PotiMaxAngle">130</SetVariable>
+      <!-- Arc Settings -->
+      <SetVariable name="ArcRadiusBig">14.5</SetVariable>
+      <SetVariable name="ArcRadiusCompact">12.5</SetVariable>
+      <SetVariable name="ArcRadiusSmall">12.0</SetVariable>
+      <SetVariable name="ArcThicknessBig">2</SetVariable>
+      <SetVariable name="ArcRoundCaps">true</SetVariable>
+      <!-- Arc Colors -->
+      <SetVariable name="ArcColorEq">#8a93a8</SetVariable>
+      <SetVariable name="ArcColorGain">#ff3dbb</SetVariable>
+      <SetVariable name="ArcColorFx12Quick">#19d3ef</SetVariable>
+      <SetVariable name="ArcColorFx34">#8f5bff</SetVariable>
+      <SetVariable name="ArcColorFxParameter">#5e677c</SetVariable>
+      <SetVariable name="ArcColorGainLow">#a3266f</SetVariable>
+      <SetVariable name="ArcColorMstBal">#a00000</SetVariable>
+      <SetVariable name="ArcColorFxMix">#a00000</SetVariable>
+      <!-- Knob pointers = suffix for indicator image url -->
+      <SetVariable name="KnobColorEq">grey</SetVariable>
+      <SetVariable name="KnobColorQuickEffect">green</SetVariable>
+      <SetVariable name="KnobColorFx12">green</SetVariable>
+      <SetVariable name="KnobColorFx34">blue</SetVariable>
+      <SetVariable name="KnobColorFxParameter">grey</SetVariable>
+      <!-- Size of the small EQ kill indicators:
+          svg is 6x6 px, set size to '0f,0f' to hide them -->
+      <SetVariable name="EqKillDotSize">9f,9f</SetVariable>
+
+      <!-- Slider bar settings -->
+      <SetVariable name="BarBgColor">#06070a</SetVariable>
+      <SetVariable name="BarColorVolume">#19d3ef</SetVariable>
+      <SetVariable name="BarColorCrossfader">#ff3dbb</SetVariable>
+      <SetVariable name="BarColorPitch">#7e8492</SetVariable>
+      <SetVariable name="BarWidth">2</SetVariable>
+      <SetVariable name="BarMarginVolume">8,8</SetVariable>
+      <SetVariable name="BarMarginPitch">7,8</SetVariable>
+      <SetVariable name="BarMarginPitchSampler">5,5</SetVariable>
+      <SetVariable name="BarMarginCrossfader">7,7</SetVariable>
+    </Scheme><!-- Neon -->
+
     <Scheme>
       <Name>PaleMoon</Name>
       <!-- Mix any of the existing button, knob, slider or style theme subsets.
