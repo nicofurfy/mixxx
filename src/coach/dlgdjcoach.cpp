@@ -252,7 +252,7 @@ void DlgDjCoach::refreshLessonList() {
     for (const auto& lesson : m_lessons) {
         const bool done = m_completedLessons.contains(lesson.id);
         auto* pItem = new QListWidgetItem(
-                (done ? QStringLiteral("✓  ") : QStringLiteral("     ")) + lesson.title);
+                (done ? QStringLiteral("\u2713  ") : QStringLiteral("     ")) + lesson.title);
         pItem->setToolTip(lesson.summary);
         if (done) {
             pItem->setForeground(QColor(kOk));
@@ -298,7 +298,7 @@ void DlgDjCoach::showStep() {
         m_pStepText->setText(tr("Lezione completata! Scegli la prossima dall'elenco "
                                 "oppure ripeti questa per fare pratica."));
         m_pStepHint->clear();
-        m_pStepStatus->setText(QStringLiteral("<span style='color:%1'>✓ %2</span>")
+        m_pStepStatus->setText(QStringLiteral("<span style='color:%1'>\u2713 %2</span>")
                                        .arg(kOk, tr("Ottimo lavoro")));
         m_pNextButton->setText(tr("Prossima lezione"));
         m_pNextButton->setEnabled(m_lessonIndex + 1 < static_cast<int>(m_lessons.size()));
@@ -318,7 +318,7 @@ void DlgDjCoach::showStep() {
                                        .arg(tr("Quando hai finito premi \"Fatto\".")));
         m_pNextButton->setText(tr("Fatto"));
     } else {
-        m_pStepStatus->setText(QStringLiteral("<span style='color:%1'>● %2</span>")
+        m_pStepStatus->setText(QStringLiteral("<span style='color:%1'>\u25CF %2</span>")
                                        .arg(kAccentA,
                                                tr("In attesa: fallo sulla Starlight o in "
                                                   "Mixxx, il Coach se ne accorge da solo.")));
@@ -343,7 +343,7 @@ void DlgDjCoach::slotLessonTick() {
     }
     if (m_pEvaluator->evaluate(step.check)) {
         m_stepSucceeded = true;
-        m_pStepStatus->setText(QStringLiteral("<span style='color:%1'>✓ %2</span>")
+        m_pStepStatus->setText(QStringLiteral("<span style='color:%1'>\u2713 %2</span>")
                                        .arg(kOk, tr("Perfetto!")));
         QTimer::singleShot(kStepSuccessDelayMs, this, [this]() {
             if (m_stepSucceeded) {
@@ -451,7 +451,7 @@ QWidget* DlgDjCoach::buildAssistantTab() {
     }
     pLayout->addLayout(pDecks);
 
-    auto* pCompatBox = new QGroupBox(tr("Compatibilità A / B"), pTab);
+    auto* pCompatBox = new QGroupBox(QStringLiteral("Compatibilit\u00E0 A / B"), pTab);
     auto* pCompatLayout = new QVBoxLayout(pCompatBox);
     m_pCompatibility = new QLabel(pCompatBox);
     m_pCompatibility->setTextFormat(Qt::RichText);
@@ -526,7 +526,7 @@ void DlgDjCoach::slotAssistantTick() {
                                "<div>%8: %9:%10 &nbsp; %11</div>")
                         .arg(accents[i],
                                 QString::number(d.bpm, 'f', 1),
-                                tr("Tonalità"),
+                                QStringLiteral("Tonalit\u00E0"),
                                 keyText(d.keyValue),
                                 tr("Pitch"),
                                 d.rate >= 0 ? QStringLiteral("+") : QString(),
@@ -534,9 +534,9 @@ void DlgDjCoach::slotAssistantTick() {
                                 tr("Rimane"),
                                 QString::number(remaining / 60))
                         .arg(remaining % 60, 2, 10, QChar('0'))
-                        .arg((d.playing ? tr("▶ in riproduzione") : tr("⏸ in pausa")) +
-                                (d.sync ? QStringLiteral(" · SYNC") : QString()) +
-                                (d.pfl ? tr(" · in cuffia") : QString())));
+                        .arg((d.playing ? QStringLiteral("\u25B6 in riproduzione") : QStringLiteral("\u23F8 in pausa")) +
+                                (d.sync ? QStringLiteral(" \u00B7 SYNC") : QString()) +
+                                (d.pfl ? QStringLiteral(" \u00B7 in cuffia") : QString())));
     }
 
     // Compatibility
@@ -548,14 +548,14 @@ void DlgDjCoach::slotAssistantTick() {
                 QStringLiteral("<span style='color:%1'>%2</span> &nbsp;&nbsp; "
                                "<span style='color:%3'>%4</span>")
                         .arg(bpmOk ? kOk : kWarn,
-                                bpmOk ? tr("✓ BPM allineati")
-                                      : tr("✗ BPM diversi del %1%")
+                                bpmOk ? QStringLiteral("\u2713 BPM allineati")
+                                      : QStringLiteral("\u2717 BPM diversi del %1%")
                                                 .arg(QString::number(diffPct, 'f', 1)),
                                 keyOk ? kOk : kWarn,
-                                keyOk ? tr("✓ Tonalità compatibili (%1 / %2)")
+                                keyOk ? QStringLiteral("\u2713 Tonalit\u00E0 compatibili (%1 / %2)")
                                                 .arg(keyText(decks[0].keyValue),
                                                         keyText(decks[1].keyValue))
-                                      : tr("⚠ Tonalità poco compatibili (%1 / %2)")
+                                      : QStringLiteral("\u26A0 Tonalit\u00E0 poco compatibili (%1 / %2)")
                                                 .arg(keyText(decks[0].keyValue),
                                                         keyText(decks[1].keyValue))));
     } else {
@@ -566,7 +566,7 @@ void DlgDjCoach::slotAssistantTick() {
     // Live tips
     QStringList tips;
     if (m_pEvaluator->value(ConfigKey(QStringLiteral("[Main]"), QStringLiteral("peak_indicator"))) > 0) {
-        tips << QStringLiteral("<span style='color:#ff3b3b'>● %1</span>")
+        tips << QStringLiteral("<span style='color:#ff3b3b'>\u25CF %1</span>")
                         .arg(tr("Stai andando in rosso: abbassa VOLUME o MAIN, il suono "
                                 "si distorce."));
     }
@@ -574,7 +574,7 @@ void DlgDjCoach::slotAssistantTick() {
         const QString group = QStringLiteral("[Channel%1]").arg(i + 1);
         if (decks[i].playing &&
                 m_pEvaluator->value(ConfigKey(group, QStringLiteral("peak_indicator"))) > 0) {
-            tips << QStringLiteral("<span style='color:#ff3b3b'>● %1</span>")
+            tips << QStringLiteral("<span style='color:#ff3b3b'>\u25CF %1</span>")
                             .arg(tr("Il deck %1 satura: abbassa il suo VOLUME.")
                                             .arg(i == 0 ? "A" : "B"));
         }
@@ -587,7 +587,7 @@ void DlgDjCoach::slotAssistantTick() {
         const QString otherName = i == 0 ? QStringLiteral("B") : QStringLiteral("A");
         if (d.playing && d.remainingSec > 0 && d.remainingSec < 45) {
             if (!o.loaded) {
-                tips << QStringLiteral("<span style='color:%1'>● %2</span>")
+                tips << QStringLiteral("<span style='color:%1'>\u25CF %2</span>")
                                 .arg(kWarn,
                                         tr("Il deck %1 finisce tra %2 s: carica la "
                                            "prossima traccia sul deck %3.")
@@ -595,7 +595,7 @@ void DlgDjCoach::slotAssistantTick() {
                                                 .arg(static_cast<int>(d.remainingSec))
                                                 .arg(otherName));
             } else if (!o.playing) {
-                tips << QStringLiteral("<span style='color:%1'>● %2</span>")
+                tips << QStringLiteral("<span style='color:%1'>\u25CF %2</span>")
                                 .arg(kWarn,
                                         tr("Il deck %1 finisce tra %2 s: prepara la "
                                            "transizione verso %3.")
@@ -605,7 +605,7 @@ void DlgDjCoach::slotAssistantTick() {
             }
         }
         if (d.playing && o.loaded && !o.playing && !o.pfl) {
-            tips << QStringLiteral("● %1").arg(
+            tips << QStringLiteral("\u25CF %1").arg(
                     tr("Premi CUFFIA sul deck %1 per preparare la traccia senza che il "
                        "pubblico la senta.")
                             .arg(otherName));
@@ -614,7 +614,7 @@ void DlgDjCoach::slotAssistantTick() {
     if (decks[0].playing && decks[1].playing && decks[0].bpm > 0 && decks[1].bpm > 0) {
         const double diff = decks[1].bpm - decks[0].bpm;
         if (std::abs(diff) > 0.3 && !decks[0].sync && !decks[1].sync) {
-            tips << QStringLiteral("<span style='color:%1'>● %2</span>")
+            tips << QStringLiteral("<span style='color:%1'>\u25CF %2</span>")
                             .arg(kWarn,
                                     tr("I BPM non coincidono (A %1, B %2): %3 il PITCH di "
                                        "B oppure premi SYNC.")
@@ -624,8 +624,8 @@ void DlgDjCoach::slotAssistantTick() {
         }
     }
     if (tips.isEmpty()) {
-        tips << QStringLiteral("<span style='color:%1'>✓ %2</span>")
-                        .arg(kOk, tr("Tutto a posto. Continua così!"));
+        tips << QStringLiteral("<span style='color:%1'>\u2713 %2</span>")
+                        .arg(kOk, QStringLiteral("Tutto a posto. Continua cos\u00EC!"));
     }
     m_pTips->setText(tips.join(QStringLiteral("<br><br>")));
 }
@@ -674,9 +674,9 @@ QWidget* DlgDjCoach::buildChatTab() {
     pForm->addRow(tr("Chiave API"), m_pApiKeyEdit);
     pForm->addRow(tr("Modello"), m_pModelCombo);
     pForm->addRow(QString(), pSave);
-    auto* pNote = new QLabel(tr("La chat è opzionale e a pagamento a consumo sul tuo account "
+    auto* pNote = new QLabel(QStringLiteral("La chat \u00E8 opzionale e a pagamento a consumo sul tuo account "
                                 "Anthropic. Il Coach invia all'AI solo lo stato dei deck "
-                                "(BPM, tonalità, titolo lezione) e le tue domande."),
+                                "(BPM, tonalit\u00E0, titolo lezione) e le tue domande."),
             pSettings);
     pNote->setObjectName(QStringLiteral("Summary"));
     pNote->setWordWrap(true);
@@ -721,7 +721,7 @@ QString DlgDjCoach::liveContext() {
             lines << name + QStringLiteral(": nessuna traccia");
             continue;
         }
-        lines << QStringLiteral("%1: %2 BPM, tonalità %3, pitch %4%, %5, %6, volume %7%, "
+        lines << QStringLiteral("%1: %2 BPM, tonalit\u00E0 %3, pitch %4%, %5, %6, volume %7%, "
                                 "restano %8 s")
                          .arg(name,
                                  QString::number(d.bpm, 'f', 1),
@@ -781,14 +781,14 @@ void DlgDjCoach::slotSendChat() {
     const QString systemPrompt =
             QStringLiteral(
                     "Sei un insegnante DJ paziente e pratico, integrato nel software "
-                    "Mixxx. L'utente è un principiante e usa il controller Hercules "
+                    "Mixxx. L'utente \u00E8 un principiante e usa il controller Hercules "
                     "DJControl Starlight: 2 deck, per deck jog wheel touch, fader "
                     "PITCH, fader VOLUME, manopole BASS e FILTER, pulsanti SYNC, CUE, "
-                    "PLAY, CUFFIA (pre-ascolto), 4 pad con modalità Hot Cue / Loop "
+                    "PLAY, CUFFIA (pre-ascolto), 4 pad con modalit\u00E0 Hot Cue / Loop "
                     "(1, 2, 4, 8 battute) / FX / Sampler; al centro crossfader, "
                     "pulsante VINYL (jog: scratch o pitch bend), SHIFT, manopole MAIN e "
                     "CUFFIE. SHIFT+CUE torna all'inizio, SHIFT+pad cancella hotcue, "
-                    "SHIFT+BASS/FILTER regola l'intensità degli effetti. "
+                    "SHIFT+BASS/FILTER regola l'intensit\u00E0 degli effetti. "
                     "Rispondi sempre in italiano, in modo breve e diretto, con passi "
                     "concreti riferiti ai comandi della Starlight. Se la domanda "
                     "riguarda lo stato attuale usa questi dati in tempo reale:\n") +
