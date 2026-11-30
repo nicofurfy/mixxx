@@ -1,0 +1,370 @@
+<!--
+  NicoDJ deck body (header, overview, transport, hotcues, loops).
+  Variables: ChanNum, Group, SignalColor
+-->
+<Template>
+  <WidgetGroup>
+    <ObjectName>DeckBody</ObjectName>
+    <Layout>vertical</Layout>
+    <SizePolicy>me,min</SizePolicy>
+    <Children>
+
+      <!-- Header: badge | title / artist | key, BPM, tempo, time -->
+      <WidgetGroup>
+        <ObjectName>DeckHeader</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,f</SizePolicy>
+        <MinimumSize>100,52</MinimumSize>
+        <MaximumSize>-1,52</MaximumSize>
+        <Children>
+          <Label>
+            <ObjectName>DeckBadge<Variable name="ChanNum"/></ObjectName>
+            <Text><Variable name="ChanNum"/></Text>
+            <Alignment>center</Alignment>
+            <Size>34f,34f</Size>
+          </Label>
+
+          <WidgetGroup>
+            <ObjectName>TitleBox</ObjectName>
+            <Layout>vertical</Layout>
+            <SizePolicy>me,min</SizePolicy>
+            <Children>
+              <TrackProperty>
+                <ObjectName>DeckTitle</ObjectName>
+                <TooltipId>track_title</TooltipId>
+                <Property>titleInfo</Property>
+                <Channel><Variable name="ChanNum"/></Channel>
+                <Elide>right</Elide>
+                <SizePolicy>me,f</SizePolicy>
+                <MinimumSize>40,24</MinimumSize>
+                <MaximumSize>-1,24</MaximumSize>
+              </TrackProperty>
+              <TrackProperty>
+                <ObjectName>DeckArtist</ObjectName>
+                <TooltipId>track_artist</TooltipId>
+                <Property>artist</Property>
+                <Channel><Variable name="ChanNum"/></Channel>
+                <Elide>right</Elide>
+                <SizePolicy>me,f</SizePolicy>
+                <MinimumSize>40,18</MinimumSize>
+                <MaximumSize>-1,18</MaximumSize>
+              </TrackProperty>
+            </Children>
+          </WidgetGroup>
+
+          <WidgetGroup>
+            <ObjectName>KeyBox</ObjectName>
+            <Layout>vertical</Layout>
+            <Size>58f,44f</Size>
+            <Children>
+              <Label>
+                <ObjectName>InfoCaption</ObjectName>
+                <Text>KEY</Text>
+                <Alignment>center</Alignment>
+                <Size>58f,14f</Size>
+              </Label>
+              <Key>
+                <ObjectName>DeckKey<Variable name="ChanNum"/></ObjectName>
+                <TooltipId>visual_key</TooltipId>
+                <Channel><Variable name="ChanNum"/></Channel>
+                <Alignment>center</Alignment>
+                <Size>58f,28f</Size>
+                <Connection>
+                  <ConfigKey><Variable name="Group"/>,visual_key</ConfigKey>
+                </Connection>
+              </Key>
+            </Children>
+          </WidgetGroup>
+
+          <WidgetGroup>
+            <ObjectName>BpmBox</ObjectName>
+            <Layout>vertical</Layout>
+            <Size>92f,44f</Size>
+            <Children>
+              <NumberBpm>
+                <ObjectName>DeckBpm<Variable name="ChanNum"/></ObjectName>
+                <TooltipId>visual_bpm</TooltipId>
+                <Channel><Variable name="ChanNum"/></Channel>
+                <NumberOfDigits>1</NumberOfDigits>
+                <Alignment>right</Alignment>
+                <Size>92f,28f</Size>
+                <Connection>
+                  <ConfigKey><Variable name="Group"/>,visual_bpm</ConfigKey>
+                </Connection>
+              </NumberBpm>
+              <NumberRate>
+                <ObjectName>DeckRate</ObjectName>
+                <TooltipId>rate_display</TooltipId>
+                <Channel><Variable name="ChanNum"/></Channel>
+                <NumberOfDigits>1</NumberOfDigits>
+                <Alignment>right</Alignment>
+                <Size>92f,16f</Size>
+              </NumberRate>
+            </Children>
+          </WidgetGroup>
+
+          <WidgetGroup>
+            <ObjectName>TimeBox</ObjectName>
+            <Layout>vertical</Layout>
+            <Size>86f,44f</Size>
+            <Children>
+              <Label>
+                <ObjectName>InfoCaption</ObjectName>
+                <Text>REMAIN</Text>
+                <Alignment>right</Alignment>
+                <Size>86f,14f</Size>
+              </Label>
+              <NumberPos>
+                <ObjectName>DeckTime</ObjectName>
+                <TooltipId>track_time</TooltipId>
+                <Channel><Variable name="ChanNum"/></Channel>
+                <Alignment>right</Alignment>
+                <Size>86f,28f</Size>
+                <Connection>
+                  <ConfigKey><Variable name="Group"/>,playposition</ConfigKey>
+                </Connection>
+              </NumberPos>
+            </Children>
+          </WidgetGroup>
+        </Children>
+      </WidgetGroup>
+
+      <!-- Overview -->
+      <WidgetGroup>
+        <ObjectName>OverviewBox</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,f</SizePolicy>
+        <MinimumSize>100,54</MinimumSize>
+        <MaximumSize>-1,54</MaximumSize>
+        <Children>
+          <Template src="skins:NicoDJ/overview.xml">
+            <SetVariable name="BgColor"><Variable name="BgColorOverview"/></SetVariable>
+          </Template>
+        </Children>
+      </WidgetGroup>
+
+      <!-- Controls: CUE/PLAY | hotcues + loops | SYNC/KEYLOCK -->
+      <WidgetGroup>
+        <ObjectName>DeckControls</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,f</SizePolicy>
+        <MinimumSize>100,84</MinimumSize>
+        <MaximumSize>-1,84</MaximumSize>
+        <Children>
+
+          <WidgetGroup>
+            <ObjectName>TransportBox</ObjectName>
+            <Layout>vertical</Layout>
+            <Size>70f,80f</Size>
+            <Children>
+              <CueButton>
+                <TooltipId>cue_default_cue_gotoandstop</TooltipId>
+                <ObjectName>CueButton</ObjectName>
+                <Size>70f,38f</Size>
+                <NumberStates>2</NumberStates>
+                <RightClickIsPushButton>true</RightClickIsPushButton>
+                <Group><Variable name="Group"/></Group>
+                <State>
+                  <Number>0</Number>
+                  <Text>CUE</Text>
+                  <Alignment>center</Alignment>
+                </State>
+                <State>
+                  <Number>1</Number>
+                  <Text>CUE</Text>
+                  <Alignment>center</Alignment>
+                </State>
+                <Connection>
+                  <ConfigKey><Variable name="Group"/>,cue_default</ConfigKey>
+                  <ButtonState>LeftButton</ButtonState>
+                </Connection>
+                <Connection>
+                  <ConfigKey><Variable name="Group"/>,cue_gotoandstop</ConfigKey>
+                  <ButtonState>RightButton</ButtonState>
+                </Connection>
+                <Connection>
+                  <ConfigKey><Variable name="Group"/>,cue_indicator</ConfigKey>
+                  <ConnectValueFromWidget>false</ConnectValueFromWidget>
+                </Connection>
+              </CueButton>
+              <PushButton>
+                <TooltipId>play_cue_set</TooltipId>
+                <ObjectName>PlayButton</ObjectName>
+                <Size>70f,38f</Size>
+                <NumberStates>2</NumberStates>
+                <RightClickIsPushButton>true</RightClickIsPushButton>
+                <State>
+                  <Number>0</Number>
+                  <Text>&#9654;</Text>
+                  <Alignment>center</Alignment>
+                </State>
+                <State>
+                  <Number>1</Number>
+                  <Text>&#10074;&#10074;</Text>
+                  <Alignment>center</Alignment>
+                </State>
+                <Connection>
+                  <ConfigKey><Variable name="Group"/>,play</ConfigKey>
+                  <ButtonState>LeftButton</ButtonState>
+                  <ConnectValueToWidget>false</ConnectValueToWidget>
+                </Connection>
+                <Connection>
+                  <ConfigKey><Variable name="Group"/>,cue_set</ConfigKey>
+                  <ButtonState>RightButton</ButtonState>
+                  <ConnectValueToWidget>false</ConnectValueToWidget>
+                </Connection>
+                <Connection>
+                  <ConfigKey><Variable name="Group"/>,play_indicator</ConfigKey>
+                  <ConnectValueFromWidget>false</ConnectValueFromWidget>
+                </Connection>
+              </PushButton>
+            </Children>
+          </WidgetGroup>
+
+          <WidgetGroup>
+            <ObjectName>PadsBox</ObjectName>
+            <Layout>vertical</Layout>
+            <SizePolicy>me,min</SizePolicy>
+            <Children>
+              <WidgetGroup>
+                <ObjectName>HotcueRow</ObjectName>
+                <Layout>horizontal</Layout>
+                <SizePolicy>me,f</SizePolicy>
+                <Children>
+                  <Template src="skins:NicoDJ/controls/hotcue.xml"><SetVariable name="Number">1</SetVariable></Template>
+                  <Template src="skins:NicoDJ/controls/hotcue.xml"><SetVariable name="Number">2</SetVariable></Template>
+                  <Template src="skins:NicoDJ/controls/hotcue.xml"><SetVariable name="Number">3</SetVariable></Template>
+                  <Template src="skins:NicoDJ/controls/hotcue.xml"><SetVariable name="Number">4</SetVariable></Template>
+                  <WidgetGroup>
+                    <Layout>horizontal</Layout>
+                    <SizePolicy>me,f</SizePolicy>
+                    <Children>
+                      <Template src="skins:NicoDJ/controls/hotcue.xml"><SetVariable name="Number">5</SetVariable></Template>
+                      <Template src="skins:NicoDJ/controls/hotcue.xml"><SetVariable name="Number">6</SetVariable></Template>
+                      <Template src="skins:NicoDJ/controls/hotcue.xml"><SetVariable name="Number">7</SetVariable></Template>
+                      <Template src="skins:NicoDJ/controls/hotcue.xml"><SetVariable name="Number">8</SetVariable></Template>
+                    </Children>
+                    <Connection>
+                      <ConfigKey persist="true">[Skin],show_8_hotcues</ConfigKey>
+                      <BindProperty>visible</BindProperty>
+                    </Connection>
+                  </WidgetGroup>
+                </Children>
+              </WidgetGroup>
+
+              <WidgetGroup>
+                <ObjectName>LoopRow</ObjectName>
+                <Layout>horizontal</Layout>
+                <SizePolicy>me,f</SizePolicy>
+                <Children>
+                  <Template src="skins:NicoDJ/controls/button_push.xml">
+                    <SetVariable name="ObjectName">SmallButton</SetVariable>
+                    <SetVariable name="TooltipId">loop_halve</SetVariable>
+                    <SetVariable name="Size">28f,30f</SetVariable>
+                    <SetVariable name="Text">/2</SetVariable>
+                    <SetVariable name="ConfigKey"><Variable name="Group"/>,loop_halve</SetVariable>
+                  </Template>
+                  <BeatSpinBox>
+                    <TooltipId>beatloop_size</TooltipId>
+                    <ObjectName>LoopSize</ObjectName>
+                    <Size>44f,30f</Size>
+                    <Value><Variable name="Group"/>,beatloop_size</Value>
+                  </BeatSpinBox>
+                  <Template src="skins:NicoDJ/controls/button_push.xml">
+                    <SetVariable name="ObjectName">SmallButton</SetVariable>
+                    <SetVariable name="TooltipId">loop_double</SetVariable>
+                    <SetVariable name="Size">28f,30f</SetVariable>
+                    <SetVariable name="Text">x2</SetVariable>
+                    <SetVariable name="ConfigKey"><Variable name="Group"/>,loop_double</SetVariable>
+                  </Template>
+                  <PushButton>
+                    <TooltipId>beatloop_activate</TooltipId>
+                    <ObjectName>LoopButton</ObjectName>
+                    <Size>50f,30f</Size>
+                    <NumberStates>2</NumberStates>
+                    <State>
+                      <Number>0</Number>
+                      <Text>LOOP</Text>
+                      <Alignment>center</Alignment>
+                    </State>
+                    <State>
+                      <Number>1</Number>
+                      <Text>LOOP</Text>
+                      <Alignment>center</Alignment>
+                    </State>
+                    <Connection>
+                      <ConfigKey><Variable name="Group"/>,beatloop_activate</ConfigKey>
+                      <ButtonState>LeftButton</ButtonState>
+                      <ConnectValueToWidget>false</ConnectValueToWidget>
+                    </Connection>
+                    <Connection>
+                      <ConfigKey><Variable name="Group"/>,loop_enabled</ConfigKey>
+                      <ConnectValueFromWidget>false</ConnectValueFromWidget>
+                    </Connection>
+                  </PushButton>
+                  <WidgetGroup><ObjectName>Spacer</ObjectName><Size>1me,1f</Size></WidgetGroup>
+                  <Template src="skins:NicoDJ/controls/button_push.xml">
+                    <SetVariable name="ObjectName">SmallButton</SetVariable>
+                    <SetVariable name="TooltipId">beatjump_backward</SetVariable>
+                    <SetVariable name="Size">28f,30f</SetVariable>
+                    <SetVariable name="Text">&#9664;</SetVariable>
+                    <SetVariable name="ConfigKey"><Variable name="Group"/>,beatjump_backward</SetVariable>
+                  </Template>
+                  <BeatSpinBox>
+                    <TooltipId>beatjump_size</TooltipId>
+                    <ObjectName>JumpSize</ObjectName>
+                    <Size>44f,30f</Size>
+                    <Value><Variable name="Group"/>,beatjump_size</Value>
+                  </BeatSpinBox>
+                  <Template src="skins:NicoDJ/controls/button_push.xml">
+                    <SetVariable name="ObjectName">SmallButton</SetVariable>
+                    <SetVariable name="TooltipId">beatjump_forward</SetVariable>
+                    <SetVariable name="Size">28f,30f</SetVariable>
+                    <SetVariable name="Text">&#9654;</SetVariable>
+                    <SetVariable name="ConfigKey"><Variable name="Group"/>,beatjump_forward</SetVariable>
+                  </Template>
+                </Children>
+              </WidgetGroup>
+            </Children>
+          </WidgetGroup>
+
+          <WidgetGroup>
+            <ObjectName>SyncBox</ObjectName>
+            <Layout>vertical</Layout>
+            <Size>70f,80f</Size>
+            <Children>
+              <PushButton>
+                <TooltipId>sync_enabled</TooltipId>
+                <ObjectName>SyncButton</ObjectName>
+                <Size>70f,38f</Size>
+                <NumberStates>2</NumberStates>
+                <State>
+                  <Number>0</Number>
+                  <Text>SYNC</Text>
+                  <Alignment>center</Alignment>
+                </State>
+                <State>
+                  <Number>1</Number>
+                  <Text>SYNC</Text>
+                  <Alignment>center</Alignment>
+                </State>
+                <Connection>
+                  <ConfigKey><Variable name="Group"/>,sync_enabled</ConfigKey>
+                  <ButtonState>LeftButton</ButtonState>
+                </Connection>
+              </PushButton>
+              <Template src="skins:NicoDJ/controls/button.xml">
+                <SetVariable name="ObjectName">KeylockButton</SetVariable>
+                <SetVariable name="TooltipId">keylock</SetVariable>
+                <SetVariable name="Size">70f,38f</SetVariable>
+                <SetVariable name="Text">KEY LOCK</SetVariable>
+                <SetVariable name="ConfigKey"><Variable name="Group"/>,keylock</SetVariable>
+              </Template>
+            </Children>
+          </WidgetGroup>
+
+        </Children>
+      </WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>

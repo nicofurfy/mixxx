@@ -1,0 +1,53 @@
+<!--
+  NicoDJ library: search + sidebar | track table
+-->
+<Template>
+  <WidgetGroup>
+    <SizePolicy>me,i</SizePolicy>
+    <Layout>vertical</Layout>
+    <Children>
+  <WidgetGroup>
+    <ObjectName>LibraryContainer</ObjectName>
+    <Layout>horizontal</Layout>
+    <SizePolicy>me,me</SizePolicy>
+    <Children>
+      <Splitter>
+        <ObjectName>LibrarySplitter</ObjectName>
+        <Orientation>horizontal</Orientation>
+        <SizePolicy>me,me</SizePolicy>
+        <SplitSizes>230,900</SplitSizes>
+        <SplitSizesConfigKey>[NicoDJ],librarySplitSize</SplitSizesConfigKey>
+        <Collapsible>0,0</Collapsible>
+        <Children>
+          <WidgetGroup>
+            <ObjectName>SidebarBox</ObjectName>
+            <Layout>vertical</Layout>
+            <SizePolicy>min,me</SizePolicy>
+            <MinimumSize>180,100</MinimumSize>
+            <Children>
+              <SearchBox></SearchBox>
+              <LibrarySidebar></LibrarySidebar>
+              <CoverArt>
+                <ObjectName>LibraryCover</ObjectName>
+                <SizePolicy>me,me</SizePolicy>
+                <MinimumSize>60,60</MinimumSize>
+                <MaximumSize>-1,180</MaximumSize>
+                <Connection>
+                  <ConfigKey persist="true">[NicoDJ],show_cover</ConfigKey>
+                  <BindProperty>visible</BindProperty>
+                </Connection>
+              </CoverArt>
+            </Children>
+          </WidgetGroup>
+          <Library>
+            <ShowButtonText>false</ShowButtonText>
+            <TrackTableBackgroundColorOpacity>0.2</TrackTableBackgroundColorOpacity>
+            <SignalColor><Variable name="AccentDeck1"/></SignalColor>
+          </Library>
+        </Children>
+      </Splitter>
+    </Children>
+  </WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>

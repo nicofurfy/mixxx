@@ -1,0 +1,41 @@
+<!--
+  NicoDJ tempo strip (like the TEMPO fader on the Starlight).
+  Variables: ChanNum, Group
+-->
+<Template>
+  <WidgetGroup>
+    <ObjectName>TempoStrip</ObjectName>
+    <Layout>vertical</Layout>
+    <SizePolicy>f,me</SizePolicy>
+    <MinimumSize>50,120</MinimumSize>
+    <MaximumSize>50,-1</MaximumSize>
+    <Children>
+      <Label>
+        <ObjectName>InfoCaption</ObjectName>
+        <Text>TEMPO</Text>
+        <Alignment>center</Alignment>
+        <Size>50f,16f</Size>
+      </Label>
+      <SliderComposed>
+        <ObjectName>TempoSlider</ObjectName>
+        <TooltipId>rate</TooltipId>
+        <SizePolicy>f,me</SizePolicy>
+        <MinimumSize>46,90</MinimumSize>
+        <MaximumSize>46,-1</MaximumSize>
+        <Handle scalemode="STRETCH_ASPECT">skins:NicoDJ/img/fader_v_handle_<Variable name="ChanNum"/>.svg</Handle>
+        <Slider scalemode="STRETCH">skins:NicoDJ/img/fader_v_track.svg</Slider>
+        <Horizontal>false</Horizontal>
+        <Connection>
+          <ConfigKey><Variable name="Group"/>,rate</ConfigKey>
+        </Connection>
+      </SliderComposed>
+      <Template src="skins:NicoDJ/controls/button_push.xml">
+        <SetVariable name="ObjectName">SmallButton</SetVariable>
+        <SetVariable name="TooltipId">rate</SetVariable>
+        <SetVariable name="Size">46f,24f</SetVariable>
+        <SetVariable name="Text">0%</SetVariable>
+        <SetVariable name="ConfigKey"><Variable name="Group"/>,rate_set_zero</SetVariable>
+      </Template>
+    </Children>
+  </WidgetGroup>
+</Template>

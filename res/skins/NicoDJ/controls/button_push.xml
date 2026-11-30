@@ -1,0 +1,20 @@
+<!--
+  NicoDJ flat momentary button (value goes 1 while pressed).
+  Variables: ObjectName, TooltipId, Size, Text, ConfigKey
+-->
+<Template>
+  <PushButton>
+    <TooltipId><Variable name="TooltipId"/></TooltipId>
+    <ObjectName><Variable name="ObjectName"/></ObjectName>
+    <Size><Variable name="Size"/></Size>
+    <NumberStates>1</NumberStates>
+    <State>
+      <Number>0</Number>
+      <Text><Variable name="Text"/></Text>
+      <Alignment>center</Alignment>
+    </State>
+    <Connection>
+      <ConfigKey><Variable name="ConfigKey"/></ConfigKey>
+    </Connection>
+  </PushButton>
+</Template>

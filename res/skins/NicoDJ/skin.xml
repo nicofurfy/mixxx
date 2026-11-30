@@ -1,0 +1,162 @@
+<!DOCTYPE skin>
+<!--
+  NicoDJ - a modern 2-deck skin designed around the Hercules DJControl Starlight.
+  [AI-generated skin for the "nicofurfy/mixxx" personal fork]
+-->
+<skin>
+  <manifest>
+    <title>NicoDJ</title>
+    <author>nicofurfy</author>
+    <version>1.0</version>
+    <description>Modern 2-deck skin (rekordbox/Serato style) for the Hercules DJControl Starlight.</description>
+    <language>it</language>
+    <license>Creative Commons Attribution, Share-Alike 3.0 Unported</license>
+    <attributes>
+      <attribute config_key="[App],num_decks">2</attribute>
+      <attribute config_key="[App],num_samplers">8</attribute>
+      <attribute persist="true" config_key="[Skin],show_waveforms">1</attribute>
+      <attribute persist="true" config_key="[Skin],show_8_hotcues">0</attribute>
+      <attribute persist="true" config_key="[Skin],show_intro_outro_cues">0</attribute>
+      <attribute persist="true" config_key="[NicoDJ],show_fx">0</attribute>
+      <attribute persist="true" config_key="[NicoDJ],show_cover">0</attribute>
+      <attribute config_key="[Skin],show_maximized_library">0</attribute>
+    </attributes>
+  </manifest>
+
+  <Schemes>
+    <Scheme>
+      <Name>Dark</Name>
+      <LaunchImageStyle>
+        LaunchImage { background-color: #0b0d12; }
+        QLabel { color: #eef2f8; font-family: "Inter"; font-size: 28px; font-weight: bold; }
+        QProgressBar { background-color: #1c2029; border: none; min-height: 4px; max-height: 4px; min-width: 200px; max-width: 200px; }
+        QProgressBar::chunk { background-color: #19d3ef; }
+      </LaunchImageStyle>
+      <SetVariable name="AccentDeck1">#19d3ef</SetVariable>
+      <SetVariable name="AccentDeck2">#ff3dbb</SetVariable>
+      <SetVariable name="SignalColor1">#19d3ef</SetVariable>
+      <SetVariable name="SignalColor2">#ff3dbb</SetVariable>
+      <SetVariable name="BgColorWaveform">#090b0f</SetVariable>
+      <SetVariable name="BgColorOverview">#10131a</SetVariable>
+      <SetVariable name="AxesColor">#2b3242</SetVariable>
+      <SetVariable name="BeatColor">#4a5368</SetVariable>
+      <SetVariable name="PlayPosColor">#ffffff</SetVariable>
+      <SetVariable name="CueColor">#ff8a1f</SetVariable>
+      <SetVariable name="LoopColor">#2fe07a</SetVariable>
+      <SetVariable name="IntroOutroColor">#3d6bff</SetVariable>
+      <SetVariable name="PlayedOverlayColor">#cc0b0d12</SetVariable>
+      <SetVariable name="EndOfTrackColor">#ff3b3b</SetVariable>
+      <SetVariable name="SlipBorderOutlineColor">#ffb02e</SetVariable>
+      <SetVariable name="PassthroughLabelColor">#ffb02e</SetVariable>
+      <SetVariable name="OverviewFontSize">11</SetVariable>
+      <SetVariable name="DimBrightThresholdOverview">127</SetVariable>
+      <SetVariable name="DimBrightThresholdWaveform">105</SetVariable>
+    </Scheme>
+  </Schemes>
+
+  <ObjectName>Mixxx</ObjectName>
+  <Style src="skins:NicoDJ/style.qss"
+         src-linux="skins:default-menu-styles-linux.qss"
+         src-windows="skins:default-menu-styles-windows.qss"/>
+  <MinimumSize>1280,700</MinimumSize>
+  <SizePolicy>me,me</SizePolicy>
+  <Layout>vertical</Layout>
+  <Children>
+
+    <SingletonDefinition>
+      <ObjectName>LibrarySingleton</ObjectName>
+      <Children>
+        <Template src="skins:NicoDJ/library.xml"/>
+      </Children>
+    </SingletonDefinition>
+
+    <WidgetGroup>
+      <ObjectName>SkinContainer</ObjectName>
+      <Layout>vertical</Layout>
+      <SizePolicy>me,me</SizePolicy>
+      <Children>
+
+        <Template src="skins:NicoDJ/topbar.xml"/>
+
+        <WidgetStack currentpage="[Skin],show_maximized_library">
+          <Children>
+
+            <!-- Performance view -->
+            <WidgetGroup>
+              <ObjectName>PerformanceView</ObjectName>
+              <Layout>vertical</Layout>
+              <SizePolicy>me,me</SizePolicy>
+              <Children>
+
+                <WidgetGroup>
+                  <ObjectName>WaveformsContainer</ObjectName>
+                  <Layout>vertical</Layout>
+                  <SizePolicy>me,f</SizePolicy>
+                  <MinimumSize>100,190</MinimumSize>
+                  <MaximumSize>-1,190</MaximumSize>
+                  <Children>
+                    <Template src="skins:NicoDJ/waveform.xml">
+                      <SetVariable name="ChanNum">1</SetVariable>
+                      <SetVariable name="Group">[Channel1]</SetVariable>
+                      <SetVariable name="SignalColor"><Variable name="SignalColor1"/></SetVariable>
+                      <SetVariable name="SignalMidColor">#ffb36b</SetVariable>
+                    </Template>
+                    <WidgetGroup><ObjectName>WaveformDivider</ObjectName><Size>1me,2f</Size></WidgetGroup>
+                    <Template src="skins:NicoDJ/waveform.xml">
+                      <SetVariable name="ChanNum">2</SetVariable>
+                      <SetVariable name="Group">[Channel2]</SetVariable>
+                      <SetVariable name="SignalColor"><Variable name="SignalColor2"/></SetVariable>
+                      <SetVariable name="SignalMidColor">#ffb36b</SetVariable>
+                    </Template>
+                  </Children>
+                  <Connection>
+                    <ConfigKey persist="true">[Skin],show_waveforms</ConfigKey>
+                    <BindProperty>visible</BindProperty>
+                  </Connection>
+                </WidgetGroup>
+
+                <WidgetGroup>
+                  <ObjectName>DecksRow</ObjectName>
+                  <Layout>horizontal</Layout>
+                  <SizePolicy>me,max</SizePolicy>
+                  <Children>
+                    <Template src="skins:NicoDJ/deck_left.xml">
+                      <SetVariable name="ChanNum">1</SetVariable>
+                      <SetVariable name="SignalColor"><Variable name="SignalColor1"/></SetVariable>
+                      <SetVariable name="SignalMidColor">#ffb36b</SetVariable>
+                    </Template>
+                    <Template src="skins:NicoDJ/mixer.xml"/>
+                    <Template src="skins:NicoDJ/deck_right.xml">
+                      <SetVariable name="ChanNum">2</SetVariable>
+                      <SetVariable name="SignalColor"><Variable name="SignalColor2"/></SetVariable>
+                      <SetVariable name="SignalMidColor">#ffb36b</SetVariable>
+                    </Template>
+                  </Children>
+                </WidgetGroup>
+
+                <Template src="skins:NicoDJ/fx.xml"/>
+
+                <SingletonContainer>
+                  <ObjectName>LibrarySingleton</ObjectName>
+                </SingletonContainer>
+              </Children>
+            </WidgetGroup>
+
+            <!-- Maximized library -->
+            <WidgetGroup trigger="[Skin],show_maximized_library" on_hide_select="0">
+              <ObjectName>LibraryView</ObjectName>
+              <Layout>vertical</Layout>
+              <SizePolicy>me,me</SizePolicy>
+              <Children>
+                <SingletonContainer>
+                  <ObjectName>LibrarySingleton</ObjectName>
+                </SingletonContainer>
+              </Children>
+            </WidgetGroup>
+
+          </Children>
+        </WidgetStack>
+      </Children>
+    </WidgetGroup>
+  </Children>
+</skin>

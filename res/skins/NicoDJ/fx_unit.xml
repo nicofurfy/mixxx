@@ -1,0 +1,181 @@
+<!--
+  NicoDJ effect unit (compact). Variables: FxUnit
+-->
+<Template>
+  <SetVariable name="Unit">[EffectRack1_EffectUnit<Variable name="FxUnit"/>]</SetVariable>
+  <WidgetGroup>
+    <ObjectName>FxUnit</ObjectName>
+    <Layout>horizontal</Layout>
+    <SizePolicy>me,f</SizePolicy>
+    <MinimumSize>200,56</MinimumSize>
+    <MaximumSize>-1,56</MaximumSize>
+    <Children>
+      <WidgetGroup>
+        <Layout>vertical</Layout>
+        <Size>52f,52f</Size>
+        <Children>
+          <Label>
+            <ObjectName>FxTitle</ObjectName>
+            <Text>FX <Variable name="FxUnit"/></Text>
+            <Alignment>center</Alignment>
+            <Size>52f,22f</Size>
+          </Label>
+          <WidgetGroup>
+            <Layout>horizontal</Layout>
+            <Size>52f,26f</Size>
+            <Children>
+              <Template src="skins:NicoDJ/controls/button.xml">
+                <SetVariable name="ObjectName">FxAssign1</SetVariable>
+                <SetVariable name="TooltipId"></SetVariable>
+                <SetVariable name="Size">25f,24f</SetVariable>
+                <SetVariable name="Text">1</SetVariable>
+                <SetVariable name="ConfigKey"><Variable name="Unit"/>,group_[Channel1]_enable</SetVariable>
+              </Template>
+              <Template src="skins:NicoDJ/controls/button.xml">
+                <SetVariable name="ObjectName">FxAssign2</SetVariable>
+                <SetVariable name="TooltipId"></SetVariable>
+                <SetVariable name="Size">25f,24f</SetVariable>
+                <SetVariable name="Text">2</SetVariable>
+                <SetVariable name="ConfigKey"><Variable name="Unit"/>,group_[Channel2]_enable</SetVariable>
+              </Template>
+            </Children>
+          </WidgetGroup>
+        </Children>
+      </WidgetGroup>
+      <WidgetGroup>
+        <ObjectName>FxSlot</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,f</SizePolicy>
+        <Children>
+          <WidgetGroup>
+            <Layout>vertical</Layout>
+            <SizePolicy>me,f</SizePolicy>
+            <Children>
+              <EffectSelector>
+                <MinimumSize>70,24</MinimumSize>
+                <MaximumSize>-1,24</MaximumSize>
+                <SizePolicy>me,f</SizePolicy>
+                <EffectRack>1</EffectRack>
+                <EffectUnit><Variable name="FxUnit"/></EffectUnit>
+                <Effect>1</Effect>
+              </EffectSelector>
+              <Template src="skins:NicoDJ/controls/button.xml">
+                <SetVariable name="ObjectName">FxOn</SetVariable>
+                <SetVariable name="TooltipId"></SetVariable>
+                <SetVariable name="Size">40f,22f</SetVariable>
+                <SetVariable name="Text">ON</SetVariable>
+                <SetVariable name="ConfigKey">[EffectRack1_EffectUnit<Variable name="FxUnit"/>_Effect1],enabled</SetVariable>
+              </Template>
+            </Children>
+          </WidgetGroup>
+          <Template src="skins:NicoDJ/controls/knob.xml">
+            <SetVariable name="Group">[EffectRack1_EffectUnit<Variable name="FxUnit"/>_Effect1]</SetVariable>
+            <SetVariable name="Control">meta</SetVariable>
+            <SetVariable name="Label">AMT</SetVariable>
+            <SetVariable name="ArcColor">#8f5bff</SetVariable>
+            <SetVariable name="ArcUnipolar">true</SetVariable>
+            <SetVariable name="TooltipId"></SetVariable>
+            <SetVariable name="KnobSize">34f,34f</SetVariable>
+            <SetVariable name="ArcRadius">14</SetVariable>
+          </Template>
+        </Children>
+      </WidgetGroup>
+      <WidgetGroup>
+        <ObjectName>FxSlot</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,f</SizePolicy>
+        <Children>
+          <WidgetGroup>
+            <Layout>vertical</Layout>
+            <SizePolicy>me,f</SizePolicy>
+            <Children>
+              <EffectSelector>
+                <MinimumSize>70,24</MinimumSize>
+                <MaximumSize>-1,24</MaximumSize>
+                <SizePolicy>me,f</SizePolicy>
+                <EffectRack>1</EffectRack>
+                <EffectUnit><Variable name="FxUnit"/></EffectUnit>
+                <Effect>2</Effect>
+              </EffectSelector>
+              <Template src="skins:NicoDJ/controls/button.xml">
+                <SetVariable name="ObjectName">FxOn</SetVariable>
+                <SetVariable name="TooltipId"></SetVariable>
+                <SetVariable name="Size">40f,22f</SetVariable>
+                <SetVariable name="Text">ON</SetVariable>
+                <SetVariable name="ConfigKey">[EffectRack1_EffectUnit<Variable name="FxUnit"/>_Effect2],enabled</SetVariable>
+              </Template>
+            </Children>
+          </WidgetGroup>
+          <Template src="skins:NicoDJ/controls/knob.xml">
+            <SetVariable name="Group">[EffectRack1_EffectUnit<Variable name="FxUnit"/>_Effect2]</SetVariable>
+            <SetVariable name="Control">meta</SetVariable>
+            <SetVariable name="Label">AMT</SetVariable>
+            <SetVariable name="ArcColor">#8f5bff</SetVariable>
+            <SetVariable name="ArcUnipolar">true</SetVariable>
+            <SetVariable name="TooltipId"></SetVariable>
+            <SetVariable name="KnobSize">34f,34f</SetVariable>
+            <SetVariable name="ArcRadius">14</SetVariable>
+          </Template>
+        </Children>
+      </WidgetGroup>
+      <WidgetGroup>
+        <ObjectName>FxSlot</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,f</SizePolicy>
+        <Children>
+          <WidgetGroup>
+            <Layout>vertical</Layout>
+            <SizePolicy>me,f</SizePolicy>
+            <Children>
+              <EffectSelector>
+                <MinimumSize>70,24</MinimumSize>
+                <MaximumSize>-1,24</MaximumSize>
+                <SizePolicy>me,f</SizePolicy>
+                <EffectRack>1</EffectRack>
+                <EffectUnit><Variable name="FxUnit"/></EffectUnit>
+                <Effect>3</Effect>
+              </EffectSelector>
+              <Template src="skins:NicoDJ/controls/button.xml">
+                <SetVariable name="ObjectName">FxOn</SetVariable>
+                <SetVariable name="TooltipId"></SetVariable>
+                <SetVariable name="Size">40f,22f</SetVariable>
+                <SetVariable name="Text">ON</SetVariable>
+                <SetVariable name="ConfigKey">[EffectRack1_EffectUnit<Variable name="FxUnit"/>_Effect3],enabled</SetVariable>
+              </Template>
+            </Children>
+          </WidgetGroup>
+          <Template src="skins:NicoDJ/controls/knob.xml">
+            <SetVariable name="Group">[EffectRack1_EffectUnit<Variable name="FxUnit"/>_Effect3]</SetVariable>
+            <SetVariable name="Control">meta</SetVariable>
+            <SetVariable name="Label">AMT</SetVariable>
+            <SetVariable name="ArcColor">#8f5bff</SetVariable>
+            <SetVariable name="ArcUnipolar">true</SetVariable>
+            <SetVariable name="TooltipId"></SetVariable>
+            <SetVariable name="KnobSize">34f,34f</SetVariable>
+            <SetVariable name="ArcRadius">14</SetVariable>
+          </Template>
+        </Children>
+      </WidgetGroup>
+      <Template src="skins:NicoDJ/controls/knob.xml">
+            <SetVariable name="Group"><Variable name="Unit"/></SetVariable>
+            <SetVariable name="Control">mix</SetVariable>
+            <SetVariable name="Label">MIX</SetVariable>
+            <SetVariable name="ArcColor">#eef2f8</SetVariable>
+            <SetVariable name="ArcUnipolar">true</SetVariable>
+            <SetVariable name="TooltipId"></SetVariable>
+            <SetVariable name="KnobSize">34f,34f</SetVariable>
+            <SetVariable name="ArcRadius">14</SetVariable>
+          </Template>
+          <Template src="skins:NicoDJ/controls/knob.xml">
+            <SetVariable name="Group"><Variable name="Unit"/></SetVariable>
+            <SetVariable name="Control">super1</SetVariable>
+            <SetVariable name="Label">SUPER</SetVariable>
+            <SetVariable name="ArcColor">#8f5bff</SetVariable>
+            <SetVariable name="ArcUnipolar">true</SetVariable>
+            <SetVariable name="TooltipId"></SetVariable>
+            <SetVariable name="KnobSize">34f,34f</SetVariable>
+            <SetVariable name="ArcRadius">14</SetVariable>
+          </Template>
+    </Children>
+  </WidgetGroup>
+</Template>

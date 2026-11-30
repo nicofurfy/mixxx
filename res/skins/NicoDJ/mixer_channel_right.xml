@@ -1,0 +1,15 @@
+<!--
+  NicoDJ mixer channel (right). Variables: ChanNum, Accent
+-->
+<Template>
+  <SetVariable name="Group">[Channel<Variable name="ChanNum"/>]</SetVariable>
+  <WidgetGroup>
+    <ObjectName>MixerChannel</ObjectName>
+    <Layout>horizontal</Layout>
+    <SizePolicy>max,me</SizePolicy>
+    <Children>
+      <Template src="skins:NicoDJ/mixer_fader.xml"/>
+      <Template src="skins:NicoDJ/mixer_knobgrid.xml"/>
+    </Children>
+  </WidgetGroup>
+</Template>

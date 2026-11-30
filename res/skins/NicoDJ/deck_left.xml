@@ -1,0 +1,17 @@
+<!--
+  NicoDJ deck, tempo strip on the left edge (as on the Hercules Starlight).
+  Variables: ChanNum
+-->
+<Template>
+  <SetVariable name="Group">[Channel<Variable name="ChanNum"/>]</SetVariable>
+  <WidgetGroup>
+    <ObjectName>Deck<Variable name="ChanNum"/></ObjectName>
+    <Layout>horizontal</Layout>
+    <SizePolicy>me,min</SizePolicy>
+    <Children>
+      <Template src="skins:NicoDJ/tempo.xml"/>
+      <Template src="skins:NicoDJ/deck_main.xml"/>
+      
+    </Children>
+  </WidgetGroup>
+</Template>

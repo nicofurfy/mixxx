@@ -1,0 +1,127 @@
+<!--
+  NicoDJ 2-channel mixer: channel 1 | main section | channel 2, crossfader below.
+-->
+<Template>
+  <WidgetGroup>
+    <ObjectName>Mixer</ObjectName>
+    <Layout>vertical</Layout>
+    <SizePolicy>max,min</SizePolicy>
+    <Children>
+      <WidgetGroup>
+        <Layout>horizontal</Layout>
+        <SizePolicy>min,me</SizePolicy>
+        <Children>
+          <Template src="skins:NicoDJ/mixer_channel_left.xml">
+            <SetVariable name="ChanNum">1</SetVariable>
+            <SetVariable name="Accent"><Variable name="AccentDeck1"/></SetVariable>
+          </Template>
+          <WidgetGroup>
+            <ObjectName>MainSection</ObjectName>
+            <Layout>vertical</Layout>
+            <SizePolicy>f,me</SizePolicy>
+            <MinimumSize>66,0</MinimumSize>
+            <MaximumSize>66,-1</MaximumSize>
+            <Children>
+              <Template src="skins:NicoDJ/controls/knob.xml">
+        <SetVariable name="Group">[Main]</SetVariable>
+        <SetVariable name="Control">gain</SetVariable>
+        <SetVariable name="Label">MASTER</SetVariable>
+        <SetVariable name="ArcColor">#eef2f8</SetVariable>
+        <SetVariable name="ArcUnipolar">false</SetVariable>
+        <SetVariable name="TooltipId">main_gain</SetVariable>
+        <SetVariable name="KnobSize">32f,32f</SetVariable>
+        <SetVariable name="ArcRadius">14</SetVariable>
+      </Template>
+      <Template src="skins:NicoDJ/controls/knob.xml">
+        <SetVariable name="Group">[Main]</SetVariable>
+        <SetVariable name="Control">headGain</SetVariable>
+        <SetVariable name="Label">PHONES</SetVariable>
+        <SetVariable name="ArcColor">#9aa3b5</SetVariable>
+        <SetVariable name="ArcUnipolar">false</SetVariable>
+        <SetVariable name="TooltipId">headphone_gain</SetVariable>
+        <SetVariable name="KnobSize">32f,32f</SetVariable>
+        <SetVariable name="ArcRadius">14</SetVariable>
+      </Template>
+      <Template src="skins:NicoDJ/controls/knob.xml">
+        <SetVariable name="Group">[Main]</SetVariable>
+        <SetVariable name="Control">headMix</SetVariable>
+        <SetVariable name="Label">CUE/MIX</SetVariable>
+        <SetVariable name="ArcColor">#9aa3b5</SetVariable>
+        <SetVariable name="ArcUnipolar">false</SetVariable>
+        <SetVariable name="TooltipId">headMix</SetVariable>
+        <SetVariable name="KnobSize">32f,32f</SetVariable>
+        <SetVariable name="ArcRadius">14</SetVariable>
+      </Template>
+              <WidgetGroup>
+                <ObjectName>MainVu</ObjectName>
+                <Layout>horizontal</Layout>
+                <SizePolicy>me,me</SizePolicy>
+                <Children>
+                  <WidgetGroup><Size>1me,1f</Size></WidgetGroup>
+          <VuMeter>
+            <TooltipId>main_VuMeterL</TooltipId>
+            <PathBack scalemode="STRETCH">skins:NicoDJ/img/vu_back.png</PathBack>
+            <PathVu scalemode="STRETCH">skins:NicoDJ/img/vu_level.png</PathVu>
+            <SizePolicy>f,me</SizePolicy>
+            <MinimumSize>6,40</MinimumSize>
+            <MaximumSize>6,-1</MaximumSize>
+            <Horizontal>false</Horizontal>
+            <PeakHoldSize>4</PeakHoldSize>
+            <PeakHoldTime>500</PeakHoldTime>
+            <PeakFallTime>20</PeakFallTime>
+            <PeakFallStep>2</PeakFallStep>
+            <Connection>
+              <ConfigKey>[Main],vu_meter_left</ConfigKey>
+            </Connection>
+          </VuMeter>
+          <VuMeter>
+            <TooltipId>main_VuMeterR</TooltipId>
+            <PathBack scalemode="STRETCH">skins:NicoDJ/img/vu_back.png</PathBack>
+            <PathVu scalemode="STRETCH">skins:NicoDJ/img/vu_level.png</PathVu>
+            <SizePolicy>f,me</SizePolicy>
+            <MinimumSize>6,40</MinimumSize>
+            <MaximumSize>6,-1</MaximumSize>
+            <Horizontal>false</Horizontal>
+            <PeakHoldSize>4</PeakHoldSize>
+            <PeakHoldTime>500</PeakHoldTime>
+            <PeakFallTime>20</PeakFallTime>
+            <PeakFallStep>2</PeakFallStep>
+            <Connection>
+              <ConfigKey>[Main],vu_meter_right</ConfigKey>
+            </Connection>
+          </VuMeter>
+                  <WidgetGroup><Size>1me,1f</Size></WidgetGroup>
+                </Children>
+              </WidgetGroup>
+            </Children>
+          </WidgetGroup>
+          <Template src="skins:NicoDJ/mixer_channel_right.xml">
+            <SetVariable name="ChanNum">2</SetVariable>
+            <SetVariable name="Accent"><Variable name="AccentDeck2"/></SetVariable>
+          </Template>
+        </Children>
+      </WidgetGroup>
+      <WidgetGroup>
+        <ObjectName>CrossfaderBox</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,f</SizePolicy>
+        <MinimumSize>100,38</MinimumSize>
+        <MaximumSize>-1,38</MaximumSize>
+        <Children>
+          <WidgetGroup><Size>1me,1f</Size></WidgetGroup>
+          <SliderComposed>
+            <TooltipId>crossfader</TooltipId>
+            <Size>150f,36f</Size>
+            <Handle scalemode="STRETCH_ASPECT">skins:NicoDJ/img/fader_h_handle.svg</Handle>
+            <Slider scalemode="STRETCH">skins:NicoDJ/img/fader_h_track.svg</Slider>
+            <Horizontal>true</Horizontal>
+            <Connection>
+              <ConfigKey>[Master],crossfader</ConfigKey>
+            </Connection>
+          </SliderComposed>
+          <WidgetGroup><Size>1me,1f</Size></WidgetGroup>
+        </Children>
+      </WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>

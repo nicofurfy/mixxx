@@ -1,0 +1,40 @@
+<!--
+  NicoDJ channel fader + VU. Variables: Group
+-->
+<Template>
+  <WidgetGroup>
+    <ObjectName>FaderBox</ObjectName>
+    <Layout>horizontal</Layout>
+    <SizePolicy>min,me</SizePolicy>
+    <Children>
+      <SliderComposed>
+        <TooltipId>channel_volume</TooltipId>
+        <SizePolicy>f,me</SizePolicy>
+        <MinimumSize>32,90</MinimumSize>
+        <MaximumSize>32,-1</MaximumSize>
+        <Handle scalemode="STRETCH_ASPECT">skins:NicoDJ/img/fader_v_handle.svg</Handle>
+        <Slider scalemode="STRETCH">skins:NicoDJ/img/fader_v_track.svg</Slider>
+        <Horizontal>false</Horizontal>
+        <Connection>
+          <ConfigKey><Variable name="Group"/>,volume</ConfigKey>
+        </Connection>
+      </SliderComposed>
+      <VuMeter>
+        <TooltipId>channel_VuMeter</TooltipId>
+        <PathBack scalemode="STRETCH">skins:NicoDJ/img/vu_back.png</PathBack>
+        <PathVu scalemode="STRETCH">skins:NicoDJ/img/vu_level.png</PathVu>
+        <SizePolicy>f,me</SizePolicy>
+        <MinimumSize>6,90</MinimumSize>
+        <MaximumSize>6,-1</MaximumSize>
+        <Horizontal>false</Horizontal>
+        <PeakHoldSize>4</PeakHoldSize>
+        <PeakHoldTime>500</PeakHoldTime>
+        <PeakFallTime>20</PeakFallTime>
+        <PeakFallStep>2</PeakFallStep>
+        <Connection>
+          <ConfigKey><Variable name="Group"/>,vu_meter</ConfigKey>
+        </Connection>
+      </VuMeter>
+    </Children>
+  </WidgetGroup>
+</Template>

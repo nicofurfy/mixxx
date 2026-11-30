@@ -1,0 +1,45 @@
+<!--
+  NicoDJ flat knob with arc and label.
+  Variables: Group, Control, Label, ArcColor, ArcUnipolar (true|false), TooltipId, KnobSize (e.g. 40f,40f), ArcRadius
+-->
+<Template>
+  <WidgetGroup>
+    <ObjectName>KnobBox</ObjectName>
+    <Layout>vertical</Layout>
+    <SizePolicy>f,f</SizePolicy>
+    <Children>
+      <WidgetGroup>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,f</SizePolicy>
+        <Children>
+          <WidgetGroup><Size>1me,1f</Size></WidgetGroup>
+      <KnobComposed>
+        <TooltipId><Variable name="TooltipId"/></TooltipId>
+        <Size><Variable name="KnobSize"/></Size>
+        <Knob>skins:NicoDJ/img/knob_ind.svg</Knob>
+        <BackPath>skins:NicoDJ/img/knob_bg.svg</BackPath>
+        <MinAngle>-135</MinAngle>
+        <MaxAngle>135</MaxAngle>
+        <ArcRadius><Variable name="ArcRadius"/></ArcRadius>
+        <ArcThickness>3</ArcThickness>
+        <ArcBgThickness>3</ArcBgThickness>
+        <ArcColor><Variable name="ArcColor"/></ArcColor>
+        <ArcBgColor>#262c38</ArcBgColor>
+        <ArcUnipolar><Variable name="ArcUnipolar"/></ArcUnipolar>
+        <ArcRoundCaps>true</ArcRoundCaps>
+        <Connection>
+          <ConfigKey><Variable name="Group"/>,<Variable name="Control"/></ConfigKey>
+        </Connection>
+      </KnobComposed>
+          <WidgetGroup><Size>1me,1f</Size></WidgetGroup>
+        </Children>
+      </WidgetGroup>
+      <Label>
+        <ObjectName>KnobLabel</ObjectName>
+        <Text><Variable name="Label"/></Text>
+        <Alignment>center</Alignment>
+        <Size>44f,13f</Size>
+      </Label>
+    </Children>
+  </WidgetGroup>
+</Template>

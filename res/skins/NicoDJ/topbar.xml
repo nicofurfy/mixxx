@@ -1,0 +1,73 @@
+<!--
+  NicoDJ top bar
+-->
+<Template>
+  <WidgetGroup>
+    <ObjectName>TopBar</ObjectName>
+    <Layout>horizontal</Layout>
+    <SizePolicy>me,f</SizePolicy>
+    <MinimumSize>100,40</MinimumSize>
+    <MaximumSize>-1,40</MaximumSize>
+    <Children>
+      <Label>
+        <ObjectName>Logo</ObjectName>
+        <Text>NICO&#160;DJ</Text>
+        <Size>86f,28f</Size>
+      </Label>
+      <WidgetGroup><Size>12f,1f</Size></WidgetGroup>
+      <Template src="skins:NicoDJ/controls/button.xml">
+        <SetVariable name="ObjectName">TopToggle</SetVariable>
+        <SetVariable name="TooltipId">show_effects</SetVariable>
+        <SetVariable name="Size">58f,26f</SetVariable>
+        <SetVariable name="Text">FX</SetVariable>
+        <SetVariable name="ConfigKey">[NicoDJ],show_fx</SetVariable>
+      </Template>
+      <Template src="skins:NicoDJ/controls/button.xml">
+        <SetVariable name="ObjectName">TopToggle</SetVariable>
+        <SetVariable name="TooltipId"></SetVariable>
+        <SetVariable name="Size">92f,26f</SetVariable>
+        <SetVariable name="Text">8 HOTCUE</SetVariable>
+        <SetVariable name="ConfigKey">[Skin],show_8_hotcues</SetVariable>
+      </Template>
+      <Template src="skins:NicoDJ/controls/button.xml">
+        <SetVariable name="ObjectName">TopToggle</SetVariable>
+        <SetVariable name="TooltipId">show_waveforms</SetVariable>
+        <SetVariable name="Size">96f,26f</SetVariable>
+        <SetVariable name="Text">WAVEFORM</SetVariable>
+        <SetVariable name="ConfigKey">[Skin],show_waveforms</SetVariable>
+      </Template>
+      <Template src="skins:NicoDJ/controls/button.xml">
+        <SetVariable name="ObjectName">TopToggle</SetVariable>
+        <SetVariable name="TooltipId">maximize_library</SetVariable>
+        <SetVariable name="Size">92f,26f</SetVariable>
+        <SetVariable name="Text">LIBRERIA</SetVariable>
+        <SetVariable name="ConfigKey">[Skin],show_maximized_library</SetVariable>
+      </Template>
+      <WidgetGroup><Size>1me,1f</Size></WidgetGroup>
+      <PushButton>
+        <TooltipId>toggle_recording</TooltipId>
+        <ObjectName>RecButton</ObjectName>
+        <Size>70f,26f</Size>
+        <NumberStates>3</NumberStates>
+        <State><Number>0</Number><Text>&#9679; REC</Text><Alignment>center</Alignment></State>
+        <State><Number>1</Number><Text>&#9679; REC</Text><Alignment>center</Alignment></State>
+        <State><Number>2</Number><Text>&#9679; REC</Text><Alignment>center</Alignment></State>
+        <Connection>
+          <ConfigKey>[Recording],toggle_recording</ConfigKey>
+          <ButtonState>LeftButton</ButtonState>
+          <ConnectValueToWidget>false</ConnectValueToWidget>
+        </Connection>
+        <Connection>
+          <ConfigKey>[Recording],status</ConfigKey>
+          <ConnectValueFromWidget>false</ConnectValueFromWidget>
+        </Connection>
+      </PushButton>
+      <WidgetGroup><Size>10f,1f</Size></WidgetGroup>
+      <Time>
+        <ObjectName>Clock</ObjectName>
+        <TooltipId>time</TooltipId>
+        <Size>64f,26f</Size>
+      </Time>
+    </Children>
+  </WidgetGroup>
+</Template>

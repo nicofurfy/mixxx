@@ -1,0 +1,18 @@
+<!--
+  NicoDJ effects row: FX unit 1 | FX unit 2
+-->
+<Template>
+  <WidgetGroup>
+    <ObjectName>FxRow</ObjectName>
+    <Layout>horizontal</Layout>
+    <SizePolicy>me,f</SizePolicy>
+    <Children>
+      <Template src="skins:NicoDJ/fx_unit.xml"><SetVariable name="FxUnit">1</SetVariable></Template>
+      <Template src="skins:NicoDJ/fx_unit.xml"><SetVariable name="FxUnit">2</SetVariable></Template>
+    </Children>
+    <Connection>
+      <ConfigKey persist="true">[NicoDJ],show_fx</ConfigKey>
+      <BindProperty>visible</BindProperty>
+    </Connection>
+  </WidgetGroup>
+</Template>

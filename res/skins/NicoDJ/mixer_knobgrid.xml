@@ -1,0 +1,94 @@
+<!--
+  NicoDJ channel knob grid (TRIM HI / MID LOW / FILTER CUE). Variables: Group, Accent
+-->
+<Template>
+  <WidgetGroup>
+    <ObjectName>KnobGrid</ObjectName>
+    <Layout>vertical</Layout>
+    <SizePolicy>min,min</SizePolicy>
+    <Children>
+      <WidgetGroup>
+        <Layout>horizontal</Layout>
+        <SizePolicy>max,f</SizePolicy>
+        <Children>
+          <Template src="skins:NicoDJ/controls/knob.xml">
+            <SetVariable name="Group"><Variable name="Group"/></SetVariable>
+            <SetVariable name="Control">pregain</SetVariable>
+            <SetVariable name="Label">TRIM</SetVariable>
+            <SetVariable name="ArcColor">#9aa3b5</SetVariable>
+            <SetVariable name="ArcUnipolar">false</SetVariable>
+            <SetVariable name="TooltipId">pregain</SetVariable>
+            <SetVariable name="KnobSize">32f,32f</SetVariable>
+            <SetVariable name="ArcRadius">14</SetVariable>
+          </Template>
+          <Template src="skins:NicoDJ/controls/knob.xml">
+            <SetVariable name="Group">[EqualizerRack1_<Variable name="Group"/>_Effect1]</SetVariable>
+            <SetVariable name="Control">parameter3</SetVariable>
+            <SetVariable name="Label">HI</SetVariable>
+            <SetVariable name="ArcColor"><Variable name="Accent"/></SetVariable>
+            <SetVariable name="ArcUnipolar">false</SetVariable>
+            <SetVariable name="TooltipId">EqualizerRack_effect_parameter</SetVariable>
+            <SetVariable name="KnobSize">32f,32f</SetVariable>
+            <SetVariable name="ArcRadius">14</SetVariable>
+          </Template>
+        </Children>
+      </WidgetGroup>
+      <WidgetGroup>
+        <Layout>horizontal</Layout>
+        <SizePolicy>max,f</SizePolicy>
+        <Children>
+          <Template src="skins:NicoDJ/controls/knob.xml">
+            <SetVariable name="Group">[EqualizerRack1_<Variable name="Group"/>_Effect1]</SetVariable>
+            <SetVariable name="Control">parameter2</SetVariable>
+            <SetVariable name="Label">MID</SetVariable>
+            <SetVariable name="ArcColor"><Variable name="Accent"/></SetVariable>
+            <SetVariable name="ArcUnipolar">false</SetVariable>
+            <SetVariable name="TooltipId">EqualizerRack_effect_parameter</SetVariable>
+            <SetVariable name="KnobSize">32f,32f</SetVariable>
+            <SetVariable name="ArcRadius">14</SetVariable>
+          </Template>
+          <Template src="skins:NicoDJ/controls/knob.xml">
+            <SetVariable name="Group">[EqualizerRack1_<Variable name="Group"/>_Effect1]</SetVariable>
+            <SetVariable name="Control">parameter1</SetVariable>
+            <SetVariable name="Label">LOW</SetVariable>
+            <SetVariable name="ArcColor"><Variable name="Accent"/></SetVariable>
+            <SetVariable name="ArcUnipolar">false</SetVariable>
+            <SetVariable name="TooltipId">EqualizerRack_effect_parameter</SetVariable>
+            <SetVariable name="KnobSize">32f,32f</SetVariable>
+            <SetVariable name="ArcRadius">14</SetVariable>
+          </Template>
+        </Children>
+      </WidgetGroup>
+      <WidgetGroup>
+        <Layout>horizontal</Layout>
+        <SizePolicy>max,f</SizePolicy>
+        <Children>
+          <Template src="skins:NicoDJ/controls/knob.xml">
+            <SetVariable name="Group">[QuickEffectRack1_<Variable name="Group"/>]</SetVariable>
+            <SetVariable name="Control">super1</SetVariable>
+            <SetVariable name="Label">FILTER</SetVariable>
+            <SetVariable name="ArcColor">#ffb02e</SetVariable>
+            <SetVariable name="ArcUnipolar">false</SetVariable>
+            <SetVariable name="TooltipId">QuickEffectRack_super1</SetVariable>
+            <SetVariable name="KnobSize">32f,32f</SetVariable>
+            <SetVariable name="ArcRadius">14</SetVariable>
+          </Template>
+          <WidgetGroup>
+            <Layout>vertical</Layout>
+            <Size>44f,46f</Size>
+            <Children>
+              <WidgetGroup><Size>1f,6f</Size></WidgetGroup>
+              <Template src="skins:NicoDJ/controls/button.xml">
+                <SetVariable name="ObjectName">PflButton</SetVariable>
+                <SetVariable name="TooltipId">pfl</SetVariable>
+                <SetVariable name="Size">40f,26f</SetVariable>
+                <SetVariable name="Text">CUE</SetVariable>
+                <SetVariable name="ConfigKey"><Variable name="Group"/>,pfl</SetVariable>
+              </Template>
+            </Children>
+          </WidgetGroup>
+        </Children>
+      </WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>

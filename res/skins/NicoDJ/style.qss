@@ -1,0 +1,473 @@
+/* NicoDJ - modern flat dark style
+   [AI-generated stylesheet for the "nicofurfy/mixxx" personal fork]
+
+   Palette
+   app bg      #0b0d12      panel     #141821      raised  #1c212b
+   border      #232937      text      #eef2f8      muted   #8a93a6
+   deck 1      #19d3ef      deck 2    #ff3dbb
+   play green  #2fe07a      cue orange #ff8a1f     sync red #ff4d5e
+*/
+
+* {
+  font-family: "Inter", "Open Sans", sans-serif;
+  font-size: 12px;
+  color: #eef2f8;
+}
+
+#Mixxx, #SkinContainer, #PerformanceView, #LibraryView {
+  background-color: #0b0d12;
+}
+
+/******************************** top bar ********************************/
+#TopBar {
+  background-color: #10131a;
+  border-bottom: 1px solid #1c212b;
+  padding: 0px 10px;
+}
+#Logo {
+  font-size: 15px;
+  font-weight: 800;
+  color: #eef2f8;
+  padding-left: 6px;
+}
+#Clock {
+  font-size: 13px;
+  font-weight: 600;
+  color: #8a93a6;
+}
+
+/******************************** waveforms ******************************/
+#WaveformsContainer {
+  background-color: #090b0f;
+  border-bottom: 1px solid #1c212b;
+}
+#WaveformDivider {
+  background-color: #1c212b;
+}
+
+/******************************** decks **********************************/
+#DecksRow {
+  padding: 8px 6px 4px 6px;
+}
+#Deck1, #Deck2 {
+  background-color: #141821;
+  border: 1px solid #232937;
+  border-radius: 12px;
+  padding: 6px;
+}
+#Deck1 { border-top: 3px solid #19d3ef; }
+#Deck2 { border-top: 3px solid #ff3dbb; }
+
+#DeckBadge1, #DeckBadge2 {
+  font-size: 17px;
+  font-weight: 800;
+  border-radius: 8px;
+  color: #0b0d12;
+}
+#DeckBadge1 { background-color: #19d3ef; }
+#DeckBadge2 { background-color: #ff3dbb; }
+
+#TitleBox { padding-left: 8px; }
+#DeckTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+#DeckArtist {
+  font-size: 12px;
+  color: #8a93a6;
+}
+#InfoCaption {
+  font-size: 9px;
+  font-weight: 700;
+  color: #5d6578;
+}
+#DeckBpm1, #DeckBpm2 {
+  font-size: 24px;
+  font-weight: 800;
+}
+#DeckBpm1 { color: #19d3ef; }
+#DeckBpm2 { color: #ff3dbb; }
+#DeckRate {
+  font-size: 11px;
+  font-weight: 600;
+  color: #8a93a6;
+}
+#DeckKey1, #DeckKey2 {
+  font-size: 15px;
+  font-weight: 700;
+  background-color: #1c212b;
+  border-radius: 6px;
+}
+#DeckTime {
+  font-size: 18px;
+  font-weight: 700;
+  color: #eef2f8;
+}
+
+#OverviewBox {
+  margin: 6px 0px;
+}
+WOverview {
+  border-radius: 6px;
+}
+
+#DeckControls { margin-top: 2px; }
+#PadsBox { padding: 0px 6px; }
+#HotcueRow, #LoopRow { margin: 1px 0px; }
+
+/******************************** buttons ********************************/
+WPushButton {
+  background-color: #1c212b;
+  border: 1px solid #2a3140;
+  border-radius: 8px;
+  color: #c9d0dc;
+  font-weight: 700;
+  font-size: 11px;
+  margin: 2px;
+  outline: none;
+}
+WPushButton:hover {
+  border-color: #3d4659;
+  background-color: #222836;
+}
+WPushButton[value="1"], WPushButton[value="2"] {
+  background-color: #12586a;
+  border-color: #19d3ef;
+  color: #ffffff;
+}
+WPushButton[pressed="true"] {
+  background-color: #2a3140;
+}
+
+/* Transport: colors follow the Starlight (PLAY green, CUE orange, SYNC red) */
+#PlayButton, #CueButton, #SyncButton, #KeylockButton {
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  border-width: 2px;
+}
+#PlayButton {
+  font-size: 16px;
+  color: #2fe07a;
+  border-color: #1d7a46;
+  background-color: #12241b;
+}
+#PlayButton[value="1"] {
+  color: #062012;
+  background-color: #2fe07a;
+  border-color: #2fe07a;
+}
+#CueButton {
+  color: #ff8a1f;
+  border-color: #8a4a12;
+  background-color: #261a10;
+}
+#CueButton[value="1"] {
+  color: #2a1404;
+  background-color: #ff8a1f;
+  border-color: #ff8a1f;
+}
+#SyncButton {
+  color: #ff4d5e;
+  border-color: #8a2a35;
+  background-color: #26131a;
+}
+#SyncButton[value="1"] {
+  color: #2a070c;
+  background-color: #ff4d5e;
+  border-color: #ff4d5e;
+}
+#KeylockButton { font-size: 10px; }
+
+/* Hotcue pads: color comes from the cue color */
+#HotcueButton {
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  margin: 2px;
+}
+#HotcueButton[displayValue="0"] {
+  background-color: #1c212b;
+  color: #5d6578;
+}
+#HotcueButton[light="true"] { color: #10131a; }
+#HotcueButton[dark="true"] { color: #ffffff; }
+
+#LoopButton[value="1"] {
+  background-color: #2fe07a;
+  border-color: #2fe07a;
+  color: #062012;
+}
+#SmallButton { font-size: 11px; }
+
+#PflButton { border-radius: 6px; }
+#PflButton[value="1"] {
+  background-color: #ffb02e;
+  border-color: #ffb02e;
+  color: #241600;
+}
+
+#TopToggle {
+  border-radius: 13px;
+  font-size: 10px;
+  color: #8a93a6;
+  background-color: transparent;
+  border-color: #232937;
+}
+#TopToggle[value="1"] {
+  color: #ffffff;
+  background-color: #1c212b;
+  border-color: #19d3ef;
+}
+#RecButton {
+  border-radius: 13px;
+  font-size: 10px;
+  color: #ff4d5e;
+  background-color: transparent;
+  border-color: #3a1d24;
+}
+#RecButton[value="1"], #RecButton[value="2"] {
+  color: #ffffff;
+  background-color: #d8283c;
+  border-color: #ff4d5e;
+}
+
+#FxAssign1[value="1"] { background-color: #19d3ef; border-color: #19d3ef; color: #06242b; }
+#FxAssign2[value="1"] { background-color: #ff3dbb; border-color: #ff3dbb; color: #2b0620; }
+#FxOn[value="1"] { background-color: #8f5bff; border-color: #8f5bff; color: #ffffff; }
+
+/******************************** spin boxes *****************************/
+WBeatSpinBox {
+  background-color: #10131a;
+  border: 1px solid #2a3140;
+  border-radius: 8px;
+  color: #eef2f8;
+  font-weight: 700;
+  margin: 2px;
+  padding-left: 4px;
+  selection-background-color: #12586a;
+}
+WBeatSpinBox::up-button, WBeatSpinBox::down-button {
+  width: 0px;
+  border: none;
+}
+
+/******************************** tempo strip ****************************/
+#TempoStrip {
+  background-color: #10131a;
+  border-radius: 10px;
+  margin: 0px 4px;
+}
+
+/******************************** mixer **********************************/
+#Mixer {
+  background-color: #141821;
+  border: 1px solid #232937;
+  border-radius: 12px;
+  margin: 0px 6px;
+  padding: 4px 2px;
+}
+#MixerChannel, #MainSection {
+  padding: 2px;
+}
+#MainSection {
+  border-left: 1px solid #1c212b;
+  border-right: 1px solid #1c212b;
+}
+#KnobLabel {
+  font-size: 9px;
+  font-weight: 700;
+  color: #5d6578;
+}
+#CrossfaderBox {
+  border-top: 1px solid #1c212b;
+}
+
+/******************************** effects ********************************/
+#FxRow {
+  padding: 0px 6px 4px 6px;
+}
+#FxUnit {
+  background-color: #141821;
+  border: 1px solid #232937;
+  border-radius: 12px;
+  margin: 0px 3px;
+  padding: 2px 6px;
+}
+#FxTitle {
+  font-size: 12px;
+  font-weight: 800;
+  color: #8f5bff;
+}
+#FxSlot { padding: 0px 4px; }
+WEffectSelector, WEffectChainPresetSelector {
+  background-color: #10131a;
+  border: 1px solid #2a3140;
+  border-radius: 6px;
+  padding: 2px 6px;
+  margin: 1px;
+  font-size: 11px;
+}
+WEffectSelector::drop-down { border: none; width: 14px; }
+WEffectSelector QAbstractItemView {
+  background-color: #1c212b;
+  border: 1px solid #2a3140;
+  selection-background-color: #12586a;
+}
+
+/******************************** library ********************************/
+#LibraryContainer {
+  margin: 4px 6px 6px 6px;
+}
+#SidebarBox {
+  background-color: #10131a;
+  border: 1px solid #1c212b;
+  border-radius: 10px;
+  padding: 6px;
+}
+WSearchLineEdit {
+  background-color: #1c212b;
+  border: 1px solid #2a3140;
+  border-radius: 14px;
+  padding: 4px 10px;
+  margin-bottom: 6px;
+  min-height: 20px;
+  font-size: 12px;
+}
+WSearchLineEdit:focus { border-color: #19d3ef; }
+
+WLibrarySidebar {
+  background-color: transparent;
+  border: none;
+  outline: none;
+  show-decoration-selected: 0;
+}
+WLibrarySidebar::item {
+  padding: 5px 4px;
+  border-radius: 6px;
+}
+WLibrarySidebar::item:hover { background-color: #1c212b; }
+WLibrarySidebar::item:selected {
+  background-color: #12586a;
+  color: #ffffff;
+}
+WLibrarySidebar::branch { background-color: transparent; }
+
+WTrackTableView, WLibraryTextBrowser, QTableView {
+  background-color: #0f1218;
+  alternate-background-color: #121620;
+  border: 1px solid #1c212b;
+  border-radius: 10px;
+  gridline-color: transparent;
+  selection-background-color: #12586a;
+  selection-color: #ffffff;
+  outline: none;
+  font-size: 12px;
+}
+WTrackTableView::item { padding: 0px 4px; border: none; }
+WTrackTableView::item:hover { background-color: #1b2130; }
+WTrackTableView::item:selected {
+  background-color: #12586a;
+  color: #ffffff;
+}
+WTrackTableViewHeader {
+  background-color: #141821;
+  border: none;
+  border-bottom: 1px solid #232937;
+}
+WTrackTableViewHeader::section {
+  background-color: #141821;
+  color: #8a93a6;
+  border: none;
+  border-right: 1px solid #1c212b;
+  padding: 0px 6px;
+  min-height: 26px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+QScrollBar:vertical {
+  background: transparent;
+  width: 10px;
+  margin: 2px;
+}
+QScrollBar:horizontal {
+  background: transparent;
+  height: 10px;
+  margin: 2px;
+}
+QScrollBar::handle:vertical, QScrollBar::handle:horizontal {
+  background: #2a3140;
+  border-radius: 3px;
+  min-height: 30px;
+  min-width: 30px;
+}
+QScrollBar::handle:vertical:hover, QScrollBar::handle:horizontal:hover {
+  background: #19d3ef;
+}
+QScrollBar::add-line, QScrollBar::sub-line {
+  width: 0px;
+  height: 0px;
+  border: none;
+  background: none;
+}
+QScrollBar::add-page, QScrollBar::sub-page { background: none; }
+
+#LibrarySplitter::handle { background: transparent; width: 6px; }
+
+/******************************** menus & tooltips ***********************/
+QMenu {
+  background-color: #1c212b;
+  border: 1px solid #2a3140;
+  border-radius: 8px;
+  padding: 4px;
+}
+QMenu::item {
+  padding: 5px 20px 5px 12px;
+  border-radius: 4px;
+  color: #eef2f8;
+}
+QMenu::item:selected { background-color: #12586a; }
+QMenu::item:disabled { color: #5d6578; }
+QMenu::separator { height: 1px; background: #2a3140; margin: 4px 6px; }
+
+QToolTip {
+  background-color: #1c212b;
+  color: #eef2f8;
+  border: 1px solid #19d3ef;
+  border-radius: 6px;
+  padding: 5px 8px;
+}
+
+QLineEdit {
+  background-color: #1c212b;
+  border: 1px solid #2a3140;
+  border-radius: 6px;
+  padding: 2px 6px;
+  selection-background-color: #12586a;
+}
+
+/* library feature panels (Auto DJ, Analyze, Recording...) */
+#DlgAutoDJ, #DlgAnalysis, #DlgRecording, #DlgHidden, #DlgMissing {
+  background-color: #0b0d12;
+}
+#DlgAutoDJ QPushButton, #DlgAnalysis QPushButton, #DlgRecording QPushButton,
+#DlgHidden QPushButton, #DlgMissing QPushButton {
+  background-color: #1c212b;
+  border: 1px solid #2a3140;
+  border-radius: 8px;
+  padding: 4px 10px;
+  color: #eef2f8;
+}
+#DlgAutoDJ QPushButton:checked, #DlgAnalysis QPushButton:checked {
+  background-color: #12586a;
+  border-color: #19d3ef;
+}
+
+#LibraryCover {
+  background-color: transparent;
+  border: none;
+  margin-top: 6px;
+}
