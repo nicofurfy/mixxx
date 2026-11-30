@@ -369,6 +369,22 @@ void WMainMenuBar::initialize() {
     connect(m_pViewKeywheel, &QAction::triggered, this, &WMainMenuBar::showKeywheel);
     pViewMenu->addAction(m_pViewKeywheel);
 
+    //: menu title
+    QString djCoachTitle = tr("DJ Coach");
+    //: tooltip text
+    QString djCoachText = tr("Show the DJ Coach: lessons, live assistant and AI chat");
+    m_pViewDjCoach = new QAction(djCoachTitle, this);
+    m_pViewDjCoach->setCheckable(true);
+    m_pKeyboard->registerMenuBarActionSetShortcut(
+            m_pViewDjCoach,
+            ConfigKey(kKbdShortcutsGroup, QStringLiteral("ViewMenu_ShowDjCoach")),
+            QStringLiteral("Ctrl+Shift+J"));
+    m_pViewDjCoach->setShortcutContext(Qt::ApplicationShortcut);
+    m_pViewDjCoach->setStatusTip(djCoachText);
+    m_pViewDjCoach->setWhatsThis(buildWhatsThis(djCoachTitle, djCoachText));
+    connect(m_pViewDjCoach, &QAction::triggered, this, &WMainMenuBar::showDjCoach);
+    pViewMenu->addAction(m_pViewDjCoach);
+
     QString maximizeLibraryTitle = tr("Maximize Library");
     QString maximizeLibraryText = tr("Maximize the track library to take up all the available screen space.") +
             " " + mayNotBeSupported;
@@ -790,6 +806,11 @@ void WMainMenuBar::initialize() {
 void WMainMenuBar::onKeywheelChange(int state) {
     Q_UNUSED(state);
     m_pViewKeywheel->setChecked(false);
+}
+
+void WMainMenuBar::onDjCoachChange(int state) {
+    Q_UNUSED(state);
+    m_pViewDjCoach->setChecked(false);
 }
 
 void WMainMenuBar::onLibraryScanStarted() {

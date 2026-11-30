@@ -1,0 +1,452 @@
+{
+  "version": 1,
+  "lessons": [
+    {
+      "id": "starlight_intro",
+      "title": "1. Conosci la Starlight",
+      "summary": "Colleghi il controller e impari dove sono i comandi principali.",
+      "steps": [
+        {
+          "text": "Collega la Hercules DJControl Starlight al PC con il cavo USB. In Mixxx apri Opzioni > Preferenze > Controller, seleziona \"DJControl Starlight\", spunta \"Abilitato\" e scegli il mapping \"Hercules DJControl Starlight\". Poi premi \"Fatto\".",
+          "hint": "Se il controller non compare, prova un'altra porta USB e riavvia Mixxx.",
+          "highlight": [],
+          "check": { "type": "manual" }
+        },
+        {
+          "text": "Il CROSSFADER è il cursore orizzontale al centro in basso: decide quale deck sente il pubblico (sinistra = A, destra = B). Spostalo da un lato all'altro.",
+          "highlight": ["crossfader"],
+          "check": { "type": "changed", "group": "[Master]", "key": "crossfader", "delta": 0.5 }
+        },
+        {
+          "text": "Il fader VOLUME del deck A regola quanto forte esce quel deck. Muovilo su e giù.",
+          "highlight": ["vol_L"],
+          "check": { "type": "changed", "group": "[Channel1]", "key": "volume", "delta": 0.3 }
+        },
+        {
+          "text": "La manopola FILTER del deck A taglia le frequenze: a sinistra rimangono solo i bassi, a destra solo gli alti, al centro il suono è normale. Girala.",
+          "highlight": ["filter_L"],
+          "check": { "type": "changed", "group": "[QuickEffectRack1_[Channel1]]", "key": "super1", "delta": 0.2 }
+        },
+        {
+          "text": "La manopola BASS regola le frequenze basse (cassa e basso). Girala sul deck A.",
+          "highlight": ["bass_L"],
+          "check": { "type": "changed", "group": "[EqualizerRack1_[Channel1]_Effect1]", "key": "parameter1", "delta": 0.3 }
+        },
+        {
+          "text": "Il pulsante CUFFIA (pre-ascolto) manda il deck nelle cuffie, così senti una traccia prima che la senta il pubblico. Premilo sul deck A.",
+          "highlight": ["pfl_L"],
+          "check": { "type": "equals", "group": "[Channel1]", "key": "pfl", "value": 1 }
+        },
+        {
+          "text": "Ottimo! Riporta il FILTER al centro e il BASS a metà corsa. Ora conosci il mixer della Starlight.",
+          "highlight": ["filter_L", "bass_L"],
+          "check": { "type": "manual" }
+        }
+      ]
+    },
+    {
+      "id": "load_play",
+      "title": "2. Carica e suona una traccia",
+      "summary": "Carichi una traccia, la fai partire, la metti in pausa e usi il CUE.",
+      "steps": [
+        {
+          "text": "Nella libreria (in basso) trascina una traccia sul deck A, oppure selezionala e premi Maiusc+Sinistra.",
+          "hint": "Se la libreria è vuota: Opzioni > Preferenze > Libreria > aggiungi la cartella con la tua musica.",
+          "highlight": [],
+          "check": { "type": "equals", "group": "[Channel1]", "key": "track_loaded", "value": 1 }
+        },
+        {
+          "text": "Porta il crossfader tutto a sinistra (verso A) e il VOLUME del deck A in alto.",
+          "highlight": ["crossfader", "vol_L"],
+          "check": { "type": "all", "checks": [
+            { "type": "below", "group": "[Master]", "key": "crossfader", "value": -0.8 },
+            { "type": "above", "group": "[Channel1]", "key": "volume", "value": 0.7 }
+          ] }
+        },
+        {
+          "text": "Premi PLAY sul deck A: la traccia parte.",
+          "highlight": ["play_L"],
+          "check": { "type": "equals", "group": "[Channel1]", "key": "play", "value": 1 }
+        },
+        {
+          "text": "Premi di nuovo PLAY per metterla in pausa.",
+          "highlight": ["play_L"],
+          "check": { "type": "equals", "group": "[Channel1]", "key": "play", "value": 0 }
+        },
+        {
+          "text": "Con la traccia in pausa, gira il JOG per spostarti in un punto che ti piace (per esempio l'inizio di una battuta) e premi CUE: hai salvato il punto di cue.",
+          "highlight": ["jog_L", "cue_L"],
+          "check": { "type": "changed", "group": "[Channel1]", "key": "cue_point", "delta": 1 }
+        },
+        {
+          "text": "Tieni premuto CUE: la traccia suona dal punto di cue finché tieni premuto, quando lasci torna lì. Poi, mentre tieni CUE, premi anche PLAY per farla continuare.",
+          "highlight": ["cue_L", "play_L"],
+          "check": { "type": "equals", "group": "[Channel1]", "key": "play", "value": 1 }
+        },
+        {
+          "text": "Perfetto. SHIFT + CUE ti riporta all'inizio della traccia. Ferma la traccia quando vuoi e premi \"Fatto\".",
+          "highlight": ["shift_L", "cue_L"],
+          "check": { "type": "manual" }
+        }
+      ]
+    },
+    {
+      "id": "headphones",
+      "title": "3. Ascolto in cuffia",
+      "summary": "Prepari la traccia successiva in cuffia senza che il pubblico la senta.",
+      "steps": [
+        {
+          "text": "Collega le cuffie all'uscita cuffie della Starlight e le casse all'uscita principale. In Opzioni > Preferenze > Hardware audio imposta: Principale = Starlight uscite 1-2, Cuffie = Starlight uscite 3-4. Poi premi \"Fatto\".",
+          "hint": "Senza questa impostazione il pre-ascolto in cuffia non funziona.",
+          "highlight": ["master", "headphone"],
+          "check": { "type": "manual" }
+        },
+        {
+          "text": "Fai suonare una traccia sul deck A, con crossfader verso A.",
+          "highlight": ["play_L", "crossfader"],
+          "check": { "type": "all", "checks": [
+            { "type": "equals", "group": "[Channel1]", "key": "play", "value": 1 },
+            { "type": "below", "group": "[Master]", "key": "crossfader", "value": -0.5 }
+          ] }
+        },
+        {
+          "text": "Carica un'altra traccia sul deck B.",
+          "highlight": [],
+          "check": { "type": "equals", "group": "[Channel2]", "key": "track_loaded", "value": 1 }
+        },
+        {
+          "text": "Abbassa il VOLUME del deck B e premi CUFFIA sul deck B.",
+          "highlight": ["vol_R", "pfl_R"],
+          "check": { "type": "all", "checks": [
+            { "type": "below", "group": "[Channel2]", "key": "volume", "value": 0.1 },
+            { "type": "equals", "group": "[Channel2]", "key": "pfl", "value": 1 }
+          ] }
+        },
+        {
+          "text": "Ora premi PLAY sul deck B: lo senti in cuffia, ma il pubblico sente ancora solo A. Questo è il segreto di ogni DJ.",
+          "highlight": ["play_R"],
+          "check": { "type": "equals", "group": "[Channel2]", "key": "play", "value": 1 }
+        },
+        {
+          "text": "Con la manopola CUFFIE al centro regoli il volume in cuffia. Disattiva CUFFIA sul deck A se è acceso, così in cuffia senti solo B. Premi \"Fatto\".",
+          "highlight": ["headphone", "pfl_L"],
+          "check": { "type": "manual" }
+        }
+      ]
+    },
+    {
+      "id": "bpm_pitch",
+      "title": "4. BPM e pitch",
+      "summary": "Capisci cos'è il BPM e come cambia la velocità di una traccia.",
+      "steps": [
+        {
+          "text": "BPM = battiti per minuto: indica la velocità della traccia. Lo vedi nel deck (numero colorato). House è tipicamente 120-128, techno 125-140. Fai suonare una traccia sul deck A.",
+          "highlight": ["play_L"],
+          "check": { "type": "equals", "group": "[Channel1]", "key": "play", "value": 1 }
+        },
+        {
+          "text": "Muovi il fader PITCH del deck A: la traccia accelera o rallenta e il BPM cambia.",
+          "highlight": ["pitch_L"],
+          "check": { "type": "changed", "group": "[Channel1]", "key": "rate", "delta": 0.05 }
+        },
+        {
+          "text": "Riporta il PITCH al centro (velocità originale). Il valore sotto al BPM deve tornare vicino a 0.",
+          "highlight": ["pitch_L"],
+          "check": { "type": "near", "group": "[Channel1]", "key": "rate", "value": 0, "tolerance": 0.01 }
+        }
+      ]
+    },
+    {
+      "id": "sync",
+      "title": "5. Allineare i BPM con SYNC",
+      "summary": "Due tracce alla stessa velocità con un tasto.",
+      "steps": [
+        {
+          "text": "Carica due tracce, una sul deck A e una sul deck B.",
+          "highlight": [],
+          "check": { "type": "all", "checks": [
+            { "type": "equals", "group": "[Channel1]", "key": "track_loaded", "value": 1 },
+            { "type": "equals", "group": "[Channel2]", "key": "track_loaded", "value": 1 }
+          ] }
+        },
+        {
+          "text": "Fai suonare A (crossfader verso A).",
+          "highlight": ["play_L"],
+          "check": { "type": "equals", "group": "[Channel1]", "key": "play", "value": 1 }
+        },
+        {
+          "text": "Premi SYNC sul deck B: B si adatta al BPM di A.",
+          "highlight": ["sync_R"],
+          "check": { "type": "all", "checks": [
+            { "type": "equals", "group": "[Channel2]", "key": "sync_enabled", "value": 1 },
+            { "type": "match", "group": "[Channel1]", "key": "bpm", "group2": "[Channel2]", "key2": "bpm", "tolerance": 0.1 }
+          ] }
+        },
+        {
+          "text": "Metti B in cuffia (CUFFIA B) e premi PLAY su B. Ascolta in cuffia: le casse delle due tracce vanno alla stessa velocità.",
+          "highlight": ["pfl_R", "play_R"],
+          "check": { "type": "equals", "group": "[Channel2]", "key": "play", "value": 1 }
+        },
+        {
+          "text": "SYNC aiuta, ma un DJ deve anche saperlo fare a orecchio. Disattiva SYNC sul deck B.",
+          "highlight": ["sync_R"],
+          "check": { "type": "equals", "group": "[Channel2]", "key": "sync_enabled", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "beatmatch_ear",
+      "title": "6. Beatmatching a orecchio",
+      "summary": "Allinei velocità e colpi senza SYNC, usando pitch e jog.",
+      "steps": [
+        {
+          "text": "Assicurati che SYNC sia spento su entrambi i deck e che A stia suonando.",
+          "highlight": ["sync_L", "sync_R", "play_L"],
+          "check": { "type": "all", "checks": [
+            { "type": "equals", "group": "[Channel1]", "key": "sync_enabled", "value": 0 },
+            { "type": "equals", "group": "[Channel2]", "key": "sync_enabled", "value": 0 },
+            { "type": "equals", "group": "[Channel1]", "key": "play", "value": 1 }
+          ] }
+        },
+        {
+          "text": "Fai partire B in cuffia sul primo colpo di cassa (usa il CUE di B).",
+          "highlight": ["cue_R", "play_R", "pfl_R"],
+          "check": { "type": "equals", "group": "[Channel2]", "key": "play", "value": 1 }
+        },
+        {
+          "text": "Ascolta: se le casse si allontanano, B è troppo veloce o troppo lento. Muovi il PITCH di B finché il BPM di B è uguale a quello di A (scarto massimo 0,3) e tienilo così per 3 secondi.",
+          "hint": "Movimenti piccoli! Guarda i due numeri BPM mentre ascolti.",
+          "highlight": ["pitch_R"],
+          "check": { "type": "hold", "seconds": 3, "check":
+            { "type": "match", "group": "[Channel1]", "key": "bpm", "group2": "[Channel2]", "key2": "bpm", "tolerance": 0.3 } }
+        },
+        {
+          "text": "Ora i BPM coincidono ma i colpi possono essere sfasati. Premi VINYL per spegnere lo scratch: così il JOG, girato dal bordo, accelera o frena un attimo la traccia (nudge). Spingi il JOG di B finché le casse suonano insieme.",
+          "hint": "Con VINYL acceso il jog toccato sopra fa scratch; per il nudge tocca solo il bordo o spegni VINYL.",
+          "highlight": ["vinyl", "jog_R"],
+          "check": { "type": "manual" }
+        }
+      ]
+    },
+    {
+      "id": "eq_filter_levels",
+      "title": "7. Volumi, BASS e FILTER",
+      "summary": "Tieni il suono pulito e usi EQ e filtro con criterio.",
+      "steps": [
+        {
+          "text": "Fai suonare A con VOLUME al massimo. Guarda il VU meter: se si accende il rosso (clipping), il suono si distorce. Ascolta per 5 secondi senza andare in rosso.",
+          "hint": "Se va in rosso abbassa il volume del deck o la manopola MAIN.",
+          "highlight": ["vol_L", "master"],
+          "check": { "type": "hold", "seconds": 5, "check": { "type": "all", "checks": [
+            { "type": "equals", "group": "[Channel1]", "key": "play", "value": 1 },
+            { "type": "equals", "group": "[Main]", "key": "peak_indicator", "value": 0 }
+          ] } }
+        },
+        {
+          "text": "Abbassa del tutto il BASS di A: la cassa sparisce. È il trucco base delle transizioni: due bassi insieme fanno un suono confuso.",
+          "highlight": ["bass_L"],
+          "check": { "type": "below", "group": "[EqualizerRack1_[Channel1]_Effect1]", "key": "parameter1", "value": 0.2 }
+        },
+        {
+          "text": "Riporta il BASS a metà (valore normale).",
+          "highlight": ["bass_L"],
+          "check": { "type": "near", "group": "[EqualizerRack1_[Channel1]_Effect1]", "key": "parameter1", "value": 1.0, "tolerance": 0.15 }
+        },
+        {
+          "text": "Gira il FILTER di A tutto a destra (passa-alto): il suono diventa sottile. Si usa per far \"uscire\" una traccia.",
+          "highlight": ["filter_L"],
+          "check": { "type": "above", "group": "[QuickEffectRack1_[Channel1]]", "key": "super1", "value": 0.85 }
+        },
+        {
+          "text": "Riporta il FILTER al centro.",
+          "highlight": ["filter_L"],
+          "check": { "type": "near", "group": "[QuickEffectRack1_[Channel1]]", "key": "super1", "value": 0.5, "tolerance": 0.05 }
+        }
+      ]
+    },
+    {
+      "id": "first_transition",
+      "title": "8. La prima transizione",
+      "summary": "Passi da A a B in modo fluido con crossfader e scambio dei bassi.",
+      "steps": [
+        {
+          "text": "A suona, crossfader tutto verso A. B è caricato e allineato (usa SYNC su B se serve).",
+          "highlight": ["crossfader", "sync_R"],
+          "check": { "type": "all", "checks": [
+            { "type": "equals", "group": "[Channel1]", "key": "play", "value": 1 },
+            { "type": "below", "group": "[Master]", "key": "crossfader", "value": -0.8 },
+            { "type": "equals", "group": "[Channel2]", "key": "track_loaded", "value": 1 },
+            { "type": "match", "group": "[Channel1]", "key": "bpm", "group2": "[Channel2]", "key2": "bpm", "tolerance": 0.3 }
+          ] }
+        },
+        {
+          "text": "Abbassa il BASS di B e alza il VOLUME di B.",
+          "highlight": ["bass_R", "vol_R"],
+          "check": { "type": "all", "checks": [
+            { "type": "below", "group": "[EqualizerRack1_[Channel2]_Effect1]", "key": "parameter1", "value": 0.2 },
+            { "type": "above", "group": "[Channel2]", "key": "volume", "value": 0.7 }
+          ] }
+        },
+        {
+          "text": "All'inizio di una nuova frase (di solito ogni 16 o 32 battute) fai partire B a tempo.",
+          "highlight": ["play_R"],
+          "check": { "type": "equals", "group": "[Channel2]", "key": "play", "value": 1 }
+        },
+        {
+          "text": "Porta lentamente il crossfader al centro: ora il pubblico sente entrambe le tracce, ma con i bassi solo di A.",
+          "highlight": ["crossfader"],
+          "check": { "type": "near", "group": "[Master]", "key": "crossfader", "value": 0, "tolerance": 0.15 }
+        },
+        {
+          "text": "Scambio dei bassi: sul colpo di una battuta abbassa il BASS di A e alza quello di B.",
+          "highlight": ["bass_L", "bass_R"],
+          "check": { "type": "all", "checks": [
+            { "type": "below", "group": "[EqualizerRack1_[Channel1]_Effect1]", "key": "parameter1", "value": 0.2 },
+            { "type": "above", "group": "[EqualizerRack1_[Channel2]_Effect1]", "key": "parameter1", "value": 0.8 }
+          ] }
+        },
+        {
+          "text": "Porta il crossfader tutto verso B.",
+          "highlight": ["crossfader"],
+          "check": { "type": "above", "group": "[Master]", "key": "crossfader", "value": 0.8 }
+        },
+        {
+          "text": "Ferma A. Hai fatto la tua prima transizione!",
+          "highlight": ["play_L"],
+          "check": { "type": "equals", "group": "[Channel1]", "key": "play", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "hotcues",
+      "title": "9. Hotcue con i pad",
+      "summary": "Salvi punti della traccia e ci salti sopra al volo.",
+      "steps": [
+        {
+          "text": "Metti i pad del deck A in modalità HOT CUE. Fai suonare A e premi PAD 1 nel punto che vuoi salvare (per esempio un drop).",
+          "highlight": ["pad1_L"],
+          "check": { "type": "above", "group": "[Channel1]", "key": "hotcue_1_status", "value": 0 }
+        },
+        {
+          "text": "Lascia andare la traccia avanti, poi premi di nuovo PAD 1: salti subito al punto salvato.",
+          "highlight": ["pad1_L"],
+          "check": { "type": "manual" }
+        },
+        {
+          "text": "Salva altri due punti con PAD 2 e PAD 3.",
+          "highlight": ["pad2_L", "pad3_L"],
+          "check": { "type": "all", "checks": [
+            { "type": "above", "group": "[Channel1]", "key": "hotcue_2_status", "value": 0 },
+            { "type": "above", "group": "[Channel1]", "key": "hotcue_3_status", "value": 0 }
+          ] }
+        },
+        {
+          "text": "Per cancellare un hotcue tieni SHIFT e premi il pad. Cancella l'hotcue 3.",
+          "highlight": ["shift_L", "pad3_L"],
+          "check": { "type": "equals", "group": "[Channel1]", "key": "hotcue_3_status", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "loops",
+      "title": "10. Loop",
+      "summary": "Ripeti un pezzo di traccia per allungare un mix.",
+      "steps": [
+        {
+          "text": "Metti i pad del deck A in modalità LOOP. Con A che suona premi un pad: la traccia ripete un pezzo di 1, 2, 4 o 8 battute (pad 1-4).",
+          "highlight": ["pad1_L", "pad2_L", "pad3_L", "pad4_L"],
+          "check": { "type": "equals", "group": "[Channel1]", "key": "loop_enabled", "value": 1 }
+        },
+        {
+          "text": "Ascolta il loop per qualche battuta, poi premi di nuovo lo stesso pad per uscire.",
+          "highlight": ["pad1_L", "pad2_L", "pad3_L", "pad4_L"],
+          "check": { "type": "equals", "group": "[Channel1]", "key": "loop_enabled", "value": 0 }
+        },
+        {
+          "text": "Trucco: un loop di 4 o 8 battute alla fine di una traccia ti dà tempo extra per preparare la successiva. Premi \"Fatto\".",
+          "highlight": [],
+          "check": { "type": "manual" }
+        }
+      ]
+    },
+    {
+      "id": "effects",
+      "title": "11. Effetti",
+      "summary": "Aggiungi effetti come eco e riverbero senza esagerare.",
+      "steps": [
+        {
+          "text": "Metti i pad del deck A in modalità FX. Con A che suona premi PAD 4: attivi l'unità effetti sul deck A.",
+          "highlight": ["pad4_L"],
+          "check": { "type": "equals", "group": "[EffectRack1_EffectUnit1]", "key": "group_[Channel1]_enable", "value": 1 }
+        },
+        {
+          "text": "Tieni SHIFT e gira la manopola FILTER o BASS di A: regoli l'intensità dell'effetto.",
+          "highlight": ["shift_L", "filter_L", "bass_L"],
+          "check": { "type": "changed", "group": "[EffectRack1_EffectUnit1]", "key": "super1", "delta": 0.15 }
+        },
+        {
+          "text": "I PAD 1-3 accendono o spengono i singoli effetti. Gli effetti funzionano meglio nei passaggi e nei finali, pochi e brevi. Disattiva l'unità effetti con PAD 4.",
+          "highlight": ["pad1_L", "pad2_L", "pad3_L", "pad4_L"],
+          "check": { "type": "equals", "group": "[EffectRack1_EffectUnit1]", "key": "group_[Channel1]_enable", "value": 0 }
+        }
+      ]
+    },
+    {
+      "id": "harmonic",
+      "title": "12. Mixare in tonalità",
+      "summary": "Scegli tracce che suonano bene insieme usando la tonalità.",
+      "steps": [
+        {
+          "text": "Ogni traccia ha una tonalità, mostrata nel deck con la ruota Lancelot (es. 8A). Tracce compatibili: stesso numero (8A-8B) oppure numero vicino con stessa lettera (7A, 9A). Apri la scheda \"Assistente\" per vedere la tonalità dei deck.",
+          "highlight": [],
+          "check": { "type": "manual" }
+        },
+        {
+          "text": "Carica una traccia sul deck A. Nella scheda \"Assistente\" premi \"Tracce compatibili con A\": la libreria mostra le tracce con BPM e tonalità adatti.",
+          "highlight": [],
+          "check": { "type": "equals", "group": "[Channel1]", "key": "track_loaded", "value": 1 }
+        },
+        {
+          "text": "Carica una delle tracce suggerite sul deck B e prova una transizione come nella lezione 8. Senti la differenza? Premi \"Fatto\".",
+          "highlight": [],
+          "check": { "type": "equals", "group": "[Channel2]", "key": "track_loaded", "value": 1 }
+        }
+      ]
+    },
+    {
+      "id": "mini_set",
+      "title": "13. Il tuo primo mini set",
+      "summary": "Metti insieme tutto: 4 tracce, 3 transizioni.",
+      "steps": [
+        {
+          "text": "Prepara 4 tracce con BPM simili (ad esempio 122-126) e tonalità compatibili. Mettile in una playlist nell'ordine in cui vuoi suonarle. Premi \"Fatto\".",
+          "highlight": [],
+          "check": { "type": "manual" }
+        },
+        {
+          "text": "Suona la prima traccia sul deck A. Mentre suona, prepara la seconda in cuffia sul deck B e allineala.",
+          "highlight": ["play_L", "pfl_R"],
+          "check": { "type": "all", "checks": [
+            { "type": "equals", "group": "[Channel1]", "key": "play", "value": 1 },
+            { "type": "equals", "group": "[Channel2]", "key": "track_loaded", "value": 1 }
+          ] }
+        },
+        {
+          "text": "Fai la transizione da A a B (crossfader tutto verso B).",
+          "highlight": ["crossfader"],
+          "check": { "type": "above", "group": "[Master]", "key": "crossfader", "value": 0.8 }
+        },
+        {
+          "text": "Carica la terza traccia su A, preparala e torna verso A con una transizione.",
+          "highlight": ["crossfader"],
+          "check": { "type": "below", "group": "[Master]", "key": "crossfader", "value": -0.8 }
+        },
+        {
+          "text": "Ultima transizione verso B con la quarta traccia. Poi registra un set con il pulsante REC in alto e riascoltati: è il modo migliore per migliorare. Premi \"Fatto\".",
+          "highlight": ["crossfader"],
+          "check": { "type": "manual" }
+        }
+      ]
+    }
+  ]
+}

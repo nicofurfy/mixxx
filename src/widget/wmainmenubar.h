@@ -56,6 +56,7 @@ class WMainMenuBar : public QMenuBar {
     void onVinylControlDeckEnabledStateChange(int deck, bool enabled);
     void onNumberOfDecksChanged(int decks);
     void onKeywheelChange(int state);
+    void onDjCoachChange(int state);
 #ifndef __APPLE__
     void slotToggleMenuBar();
 #endif
@@ -75,6 +76,7 @@ class WMainMenuBar : public QMenuBar {
     void menubarAutoHideChanged(bool autohide);
     void showAbout();
     void showKeywheel(bool visible);
+    void showDjCoach(bool visible);
     void showPreferences();
     void toggleDeveloperTools(bool toggle);
     void toggleFullScreen(bool toggle);
@@ -114,6 +116,7 @@ class WMainMenuBar : public QMenuBar {
 
     UserSettingsPointer m_pConfig;
     QAction* m_pViewKeywheel;
+    QAction* m_pViewDjCoach;
     // TODO KeyboardEventFilterPointer ??
     std::shared_ptr<KeyboardEventFilter> m_pKeyboard;
     QList<QAction*> m_loadToDeckActions;

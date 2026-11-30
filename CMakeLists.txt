@@ -1342,6 +1342,9 @@ add_library(
   src/controllers/softtakeover.cpp
   src/coreservices.cpp
   src/database/mixxxdb.cpp
+  src/coach/coachaiclient.cpp
+  src/coach/coachlesson.cpp
+  src/coach/dlgdjcoach.cpp
   src/database/schemamanager.cpp
   src/dialog/dlgabout.cpp
   src/dialog/dlgaboutdlg.ui

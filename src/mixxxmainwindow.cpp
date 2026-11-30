@@ -19,6 +19,7 @@
 #include "widget/winitialglwidget.h"
 #endif
 
+#include "coach/dlgdjcoach.h"
 #include "controllers/keyboard/keyboardeventfilter.h"
 #include "coreservices.h"
 #include "defs_urls.h"
@@ -839,6 +840,11 @@ void MixxxMainWindow::connectMenuBar() {
             this,
             &MixxxMainWindow::slotShowKeywheel,
             Qt::UniqueConnection);
+    connect(m_pMenuBar,
+            &WMainMenuBar::showDjCoach,
+            this,
+            &MixxxMainWindow::slotShowDjCoach,
+            Qt::UniqueConnection);
 #ifndef __APPLE__
     // Menubar auto-hide
     connect(m_pMenuBar,
@@ -1305,6 +1311,26 @@ void MixxxMainWindow::slotShowKeywheel(bool toggle) {
         m_pKeywheel->raise();
     } else {
         m_pKeywheel->hide();
+    }
+}
+
+void MixxxMainWindow::slotShowDjCoach(bool toggle) {
+    if (!m_pDjCoach) {
+        m_pDjCoach = make_parented<DlgDjCoach>(this,
+                m_pCoreServices->getSettings(),
+                m_pCoreServices->getLibrary());
+        // uncheck the menu item on window close
+        connect(m_pDjCoach.get(),
+                &DlgDjCoach::finished,
+                m_pMenuBar,
+                &WMainMenuBar::onDjCoachChange);
+    }
+    if (toggle) {
+        m_pDjCoach->show();
+        m_pDjCoach->raise();
+        m_pDjCoach->activateWindow();
+    } else {
+        m_pDjCoach->hide();
     }
 }
 

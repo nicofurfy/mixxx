@@ -13,6 +13,7 @@ class ControlObject;
 class DlgDeveloperTools;
 class DlgPreferences;
 class DlgKeywheel;
+class DlgDjCoach;
 class GuiTick;
 class LaunchImage;
 class VisualsManager;
@@ -68,6 +69,7 @@ class MixxxMainWindow : public QMainWindow {
     void slotLibraryScanSummaryDlg(const LibraryScanResultSummary& result);
     /// show keywheel
     void slotShowKeywheel(bool toggle);
+    void slotShowDjCoach(bool toggle);
     /// toggle full screen mode
     void slotViewFullScreen(bool toggle);
     /// open the developer tools dialog.
@@ -151,6 +153,7 @@ class MixxxMainWindow : public QMainWindow {
 
     DlgPreferences* m_pPrefDlg;
     parented_ptr<DlgKeywheel> m_pKeywheel;
+    parented_ptr<DlgDjCoach> m_pDjCoach;
 
 #ifdef __ENGINEPRIME__
     // Library exporter
