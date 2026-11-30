@@ -434,14 +434,14 @@ QWidget* DlgDjCoach::buildAssistantTab() {
 
     auto* pDecks = new QHBoxLayout();
     for (int deck = 0; deck < 2; ++deck) {
-        auto* pBox = new QGroupBox(deck == 0 ? tr("Deck A") : tr("Deck B"), pTab);
+        auto* pBox = new QGroupBox(deck == 0 ? tr("Deck 1") : tr("Deck 2"), pTab);
         auto* pBoxLayout = new QVBoxLayout(pBox);
         m_pDeckInfo[deck] = new QLabel(pBox);
         m_pDeckInfo[deck]->setTextFormat(Qt::RichText);
         m_pDeckInfo[deck]->setMinimumHeight(110);
         pBoxLayout->addWidget(m_pDeckInfo[deck]);
         auto* pSearch = new QPushButton(
-                deck == 0 ? tr("Tracce compatibili con A") : tr("Tracce compatibili con B"),
+                deck == 0 ? tr("Tracce compatibili con il deck 1") : tr("Tracce compatibili con il deck 2"),
                 pBox);
         connect(pSearch, &QPushButton::clicked, this, [this, deck]() {
             searchCompatible(deck);
@@ -451,7 +451,7 @@ QWidget* DlgDjCoach::buildAssistantTab() {
     }
     pLayout->addLayout(pDecks);
 
-    auto* pCompatBox = new QGroupBox(QStringLiteral("Compatibilit\u00E0 A / B"), pTab);
+    auto* pCompatBox = new QGroupBox(QStringLiteral("Compatibilit\u00E0 deck 1 / deck 2"), pTab);
     auto* pCompatLayout = new QVBoxLayout(pCompatBox);
     m_pCompatibility = new QLabel(pCompatBox);
     m_pCompatibility->setTextFormat(Qt::RichText);
@@ -567,7 +567,7 @@ void DlgDjCoach::slotAssistantTick() {
     QStringList tips;
     if (m_pEvaluator->value(ConfigKey(QStringLiteral("[Main]"), QStringLiteral("peak_indicator"))) > 0) {
         tips << QStringLiteral("<span style='color:#ff3b3b'>\u25CF %1</span>")
-                        .arg(tr("Stai andando in rosso: abbassa VOLUME o MAIN, il suono "
+                        .arg(tr("Stai andando in rosso: abbassa VOLUME o MASTER, il suono "
                                 "si distorce."));
     }
     for (int i = 0; i < 2; ++i) {
@@ -576,15 +576,15 @@ void DlgDjCoach::slotAssistantTick() {
                 m_pEvaluator->value(ConfigKey(group, QStringLiteral("peak_indicator"))) > 0) {
             tips << QStringLiteral("<span style='color:#ff3b3b'>\u25CF %1</span>")
                             .arg(tr("Il deck %1 satura: abbassa il suo VOLUME.")
-                                            .arg(i == 0 ? "A" : "B"));
+                                            .arg(i + 1));
         }
     }
     const int other[2] = {1, 0};
     for (int i = 0; i < 2; ++i) {
         const DeckState& d = decks[i];
         const DeckState& o = decks[other[i]];
-        const QString name = i == 0 ? QStringLiteral("A") : QStringLiteral("B");
-        const QString otherName = i == 0 ? QStringLiteral("B") : QStringLiteral("A");
+        const QString name = QString::number(i + 1);
+        const QString otherName = QString::number(other[i] + 1);
         if (d.playing && d.remainingSec > 0 && d.remainingSec < 45) {
             if (!o.loaded) {
                 tips << QStringLiteral("<span style='color:%1'>\u25CF %2</span>")
@@ -616,8 +616,8 @@ void DlgDjCoach::slotAssistantTick() {
         if (std::abs(diff) > 0.3 && !decks[0].sync && !decks[1].sync) {
             tips << QStringLiteral("<span style='color:%1'>\u25CF %2</span>")
                             .arg(kWarn,
-                                    tr("I BPM non coincidono (A %1, B %2): %3 il PITCH di "
-                                       "B oppure premi SYNC.")
+                                    tr("I BPM non coincidono (deck 1: %1, deck 2: %2): %3 il fader "
+                                       "TEMPO del deck 2 oppure premi SYNC.")
                                             .arg(QString::number(decks[0].bpm, 'f', 1),
                                                     QString::number(decks[1].bpm, 'f', 1),
                                                     diff > 0 ? tr("abbassa") : tr("alza")));
@@ -716,7 +716,7 @@ QString DlgDjCoach::liveContext() {
     QStringList lines;
     for (int i = 0; i < 2; ++i) {
         const DeckState d = deckState(i);
-        const QString name = i == 0 ? QStringLiteral("Deck A") : QStringLiteral("Deck B");
+        const QString name = i == 0 ? QStringLiteral("Deck 1") : QStringLiteral("Deck 2");
         if (!d.loaded) {
             lines << name + QStringLiteral(": nessuna traccia");
             continue;
@@ -782,12 +782,15 @@ void DlgDjCoach::slotSendChat() {
             QStringLiteral(
                     "Sei un insegnante DJ paziente e pratico, integrato nel software "
                     "Mixxx. L'utente \u00E8 un principiante e usa il controller Hercules "
-                    "DJControl Starlight: 2 deck, per deck jog wheel touch, fader "
-                    "PITCH, fader VOLUME, manopole BASS e FILTER, pulsanti SYNC, CUE, "
-                    "PLAY, CUFFIA (pre-ascolto), 4 pad con modalit\u00E0 Hot Cue / Loop "
-                    "(1, 2, 4, 8 battute) / FX / Sampler; al centro crossfader, "
-                    "pulsante VINYL (jog: scratch o pitch bend), SHIFT, manopole MAIN e "
-                    "CUFFIE. SHIFT+CUE torna all'inizio, SHIFT+pad cancella hotcue, "
+                    "DJControl Starlight. Deck 1 a sinistra, deck 2 a destra; per ogni deck: "
+                    "fader TEMPO sul bordo esterno, jog wheel touch (FWD+/REV-), "
+                    "pulsanti SYNC, CUE, PLAY in basso, pulsante cuffia (CUFFIA, pre-ascolto), "
+                    "pulsanti modalit\u00E0 HOT CUE (SHIFT = FX) e LOOP (SHIFT = SAMPLER), "
+                    "4 pad 2x2 (Loop: 1, 2, 4, 8 battute). Al centro: manopola VOLUME e "
+                    "manopola BASS/FILTER per deck (un pulsante BASS/FILTER in alto le "
+                    "commuta tra EQ bassi e filtro), crossfader, manopole MASTER e "
+                    "HEADPHONES, pulsanti SHIFT e VINYL (jog: scratch o nudge). "
+                    "SHIFT+CUE torna all'inizio, SHIFT+pad cancella hotcue, "
                     "SHIFT+BASS/FILTER regola l'intensit\u00E0 degli effetti. "
                     "Rispondi sempre in italiano, in modo breve e diretto, con passi "
                     "concreti riferiti ai comandi della Starlight. Se la domanda "

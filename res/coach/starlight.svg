@@ -1,69 +1,91 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420">
-<rect x="4" y="4" width="892" height="412" rx="24" fill="#12151c" stroke="#2b3242" stroke-width="3"/>
-<circle id="jog_L" cx="195" cy="150" r="92" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="195" y="257" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">JOG A</text>
-<circle cx="195" cy="150" r="30" fill="#0b0d12" stroke="#3a4254" stroke-width="2"/>
-<rect id="pitch_L" x="39" y="60" width="18" height="170" rx="6" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="48.0" y="245" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">PITCH</text>
-<rect id="sync_L" x="73" y="270" width="44" height="26" rx="6" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="95.0" y="311" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">SYNC</text>
-<rect id="cue_L" x="135" y="270" width="44" height="26" rx="6" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="157.0" y="311" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">CUE</text>
-<rect id="play_L" x="197" y="270" width="44" height="26" rx="6" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="219.0" y="311" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">PLAY</text>
-<rect id="pad1_L" x="56" y="325" width="48" height="40" rx="8" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="80.0" y="380" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">PAD 1</text>
-<rect id="pad2_L" x="114" y="325" width="48" height="40" rx="8" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="138.0" y="380" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">PAD 2</text>
-<rect id="pad3_L" x="172" y="325" width="48" height="40" rx="8" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="196.0" y="380" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">PAD 3</text>
-<rect id="pad4_L" x="230" y="325" width="48" height="40" rx="8" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="254.0" y="380" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">PAD 4</text>
-<circle id="filter_L" cx="345" cy="95" r="20" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="345" y="130" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">FILTER</text>
-<circle id="bass_L" cx="345" cy="165" r="20" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="345" y="200" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">BASS</text>
-<rect id="pfl_L" x="325" y="215" width="40" height="24" rx="6" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="345.0" y="254" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">CUFFIA</text>
-<rect id="vol_L" x="336" y="265" width="18" height="90" rx="6" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="345.0" y="370" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">VOLUME</text>
-<circle id="jog_R" cx="705" cy="150" r="92" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="705" y="257" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">JOG B</text>
-<circle cx="705" cy="150" r="30" fill="#0b0d12" stroke="#3a4254" stroke-width="2"/>
-<rect id="pitch_R" x="843" y="60" width="18" height="170" rx="6" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="852.0" y="245" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">PITCH</text>
-<rect id="sync_R" x="639" y="270" width="44" height="26" rx="6" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="661.0" y="311" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">SYNC</text>
-<rect id="cue_R" x="701" y="270" width="44" height="26" rx="6" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="723.0" y="311" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">CUE</text>
-<rect id="play_R" x="763" y="270" width="44" height="26" rx="6" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="785.0" y="311" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">PLAY</text>
-<rect id="pad1_R" x="622" y="325" width="48" height="40" rx="8" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="646.0" y="380" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">PAD 1</text>
-<rect id="pad2_R" x="680" y="325" width="48" height="40" rx="8" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="704.0" y="380" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">PAD 2</text>
-<rect id="pad3_R" x="738" y="325" width="48" height="40" rx="8" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="762.0" y="380" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">PAD 3</text>
-<rect id="pad4_R" x="796" y="325" width="48" height="40" rx="8" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="820.0" y="380" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">PAD 4</text>
-<circle id="filter_R" cx="555" cy="95" r="20" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="555" y="130" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">FILTER</text>
-<circle id="bass_R" cx="555" cy="165" r="20" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="555" y="200" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">BASS</text>
-<rect id="pfl_R" x="535" y="215" width="40" height="24" rx="6" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="555.0" y="254" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">CUFFIA</text>
-<rect id="vol_R" x="546" y="265" width="18" height="90" rx="6" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="555.0" y="370" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">VOLUME</text>
-<rect id="shift_L" x="30" y="22" width="56" height="22" rx="6" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="58" y="38" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">SHIFT</text>
-<rect id="vinyl" x="422.0" y="60" width="56" height="24" rx="6" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="450.0" y="99" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">VINYL</text>
-<circle id="master" cx="415.0" cy="140" r="16" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="415.0" y="171" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">MAIN</text>
-<circle id="headphone" cx="485.0" cy="140" r="16" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="485.0" y="171" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">CUFFIE</text>
-<rect id="crossfader" x="395.0" y="330" width="110" height="18" rx="6" fill="#262c3a" stroke="#4a5368" stroke-width="2"/>
-<text x="450.0" y="363" font-family="sans-serif" font-size="11" fill="#9aa3b5" text-anchor="middle" font-weight="bold">CROSSFADER</text>
-<text x="450.0" y="40" font-family="sans-serif" font-size="12" fill="#5b6478" text-anchor="middle" font-weight="bold">HERCULES DJCONTROL STARLIGHT (schema)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 560" width="1800" height="560">
+<rect x="4" y="4" width="1792" height="552" rx="40" fill="#12151c" stroke="#2b3242" stroke-width="4"/>
+<rect id="pitch_L" x="62" y="80" width="26" height="220" rx="8" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<text x="85" y="345" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="18" fill="#9aa3b5">TEMPO</text>
+<rect id="pitch_R" x="1712" y="80" width="26" height="220" rx="8" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<text x="1722" y="350" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="18" fill="#9aa3b5">TEMPO</text>
+<circle id="jog_L" cx="290" cy="215" r="150" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<circle cx="290" cy="215" r="55" fill="#0b0d12" stroke="#3a4254" stroke-width="3"/>
+<circle id="jog_R" cx="1515" cy="215" r="150" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<circle cx="1515" cy="215" r="55" fill="#0b0d12" stroke="#3a4254" stroke-width="3"/>
+<rect id="sync_L" x="62" y="438" width="104" height="50" rx="24" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<text x="114.0" y="469.6666666666667" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="20" fill="#e6eaf2">SYNC</text>
+<text x="114.0" y="510" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="15" fill="#9aa3b5">OFF</text>
+<rect id="cue_L" x="190" y="438" width="104" height="50" rx="24" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<text x="242.0" y="469.6666666666667" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="20" fill="#e6eaf2">CUE</text>
+<text x="242.0" y="510" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="15" fill="#9aa3b5">|&lt;</text>
+<rect id="play_L" x="318" y="438" width="104" height="50" rx="24" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<text x="370.0" y="469.6666666666667" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="20" fill="#e6eaf2">PLAY</text>
+<text x="370.0" y="510" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="15" fill="#9aa3b5">STUTTER</text>
+<rect id="sync_R" x="1385" y="438" width="104" height="50" rx="24" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<text x="1437.0" y="469.6666666666667" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="20" fill="#e6eaf2">SYNC</text>
+<text x="1437.0" y="510" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="15" fill="#9aa3b5">OFF</text>
+<rect id="cue_R" x="1513" y="438" width="104" height="50" rx="24" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<text x="1565.0" y="469.6666666666667" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="20" fill="#e6eaf2">CUE</text>
+<text x="1565.0" y="510" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="15" fill="#9aa3b5">|&lt;</text>
+<rect id="play_R" x="1641" y="438" width="104" height="50" rx="24" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<text x="1693.0" y="469.6666666666667" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="20" fill="#e6eaf2">PLAY</text>
+<text x="1693.0" y="510" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="15" fill="#9aa3b5">STUTTER</text>
+<rect id="pfl_L" x="503" y="35" width="92" height="42" rx="10" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<text x="549.0" y="61.0" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="15" fill="#e6eaf2">CUFFIA</text>
+<text x="549.0" y="99" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="15" fill="#9aa3b5">CUE MASTER</text>
+<rect id="shift_L" x="503" y="107" width="92" height="40" rx="10" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<text x="549.0" y="132.33333333333334" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="16" fill="#e6eaf2">SHIFT</text>
+<rect id="pfl_R" x="1212" y="35" width="92" height="42" rx="10" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<text x="1258.0" y="61.0" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="15" fill="#e6eaf2">CUFFIA</text>
+<text x="1258.0" y="99" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="15" fill="#9aa3b5">CUE + MIX</text>
+<rect id="vinyl" x="1212" y="107" width="92" height="42" rx="10" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<text x="1258.0" y="133.33333333333334" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="16" fill="#e6eaf2">VINYL</text>
+<rect id="modehot_L" x="490" y="190" width="104" height="34" rx="10" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<text x="542.0" y="212.33333333333334" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="16" fill="#e6eaf2">HOT CUE</text>
+<text x="542.0" y="246" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="15" fill="#9aa3b5">FX</text>
+<rect id="modeloop_L" x="617" y="190" width="104" height="34" rx="10" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<text x="669.0" y="212.33333333333334" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="16" fill="#e6eaf2">LOOP</text>
+<text x="669.0" y="246" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="15" fill="#9aa3b5">SAMPLER</text>
+<rect id="pad1_L" x="490" y="250" width="104" height="104" rx="8" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<text x="542.0" y="310.6666666666667" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="26" fill="#e6eaf2">1</text>
+<rect id="pad2_L" x="617" y="250" width="104" height="104" rx="8" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<text x="669.0" y="310.6666666666667" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="26" fill="#e6eaf2">2</text>
+<rect id="pad3_L" x="490" y="375" width="104" height="104" rx="8" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<text x="542.0" y="435.6666666666667" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="26" fill="#e6eaf2">3</text>
+<rect id="pad4_L" x="617" y="375" width="104" height="104" rx="8" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<text x="669.0" y="435.6666666666667" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="26" fill="#e6eaf2">4</text>
+<rect id="modehot_R" x="1085" y="190" width="104" height="34" rx="10" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<text x="1137.0" y="212.33333333333334" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="16" fill="#e6eaf2">HOT CUE</text>
+<text x="1137.0" y="246" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="15" fill="#9aa3b5">FX</text>
+<rect id="modeloop_R" x="1212" y="190" width="104" height="34" rx="10" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<text x="1264.0" y="212.33333333333334" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="16" fill="#e6eaf2">LOOP</text>
+<text x="1264.0" y="246" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="15" fill="#9aa3b5">SAMPLER</text>
+<rect id="pad1_R" x="1085" y="250" width="104" height="104" rx="8" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<text x="1137.0" y="310.6666666666667" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="26" fill="#e6eaf2">1</text>
+<rect id="pad2_R" x="1212" y="250" width="104" height="104" rx="8" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<text x="1264.0" y="310.6666666666667" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="26" fill="#e6eaf2">2</text>
+<rect id="pad3_R" x="1085" y="375" width="104" height="104" rx="8" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<text x="1137.0" y="435.6666666666667" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="26" fill="#e6eaf2">3</text>
+<rect id="pad4_R" x="1212" y="375" width="104" height="104" rx="8" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<text x="1264.0" y="435.6666666666667" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="26" fill="#e6eaf2">4</text>
+<circle id="master" cx="670" cy="75" r="40" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<line x1="670" y1="41" x2="670" y2="61.666666666666664" stroke="#e6eaf2" stroke-width="5" stroke-linecap="round"/>
+<text x="670" y="139" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="15" fill="#9aa3b5">MASTER</text>
+<circle id="headphone" cx="1140" cy="75" r="40" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<line x1="1140" y1="41" x2="1140" y2="61.666666666666664" stroke="#e6eaf2" stroke-width="5" stroke-linecap="round"/>
+<text x="1140" y="139" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="15" fill="#9aa3b5">HEADPHONES</text>
+<circle id="vol_L" cx="825" cy="140" r="42" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<line x1="825" y1="104" x2="825" y2="126.0" stroke="#e6eaf2" stroke-width="5" stroke-linecap="round"/>
+<text x="825" y="206" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="15" fill="#9aa3b5">VOLUME</text>
+<circle id="bass_L" cx="825" cy="270" r="42" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<line x1="825" y1="234" x2="825" y2="256.0" stroke="#e6eaf2" stroke-width="5" stroke-linecap="round"/>
+<text x="825" y="336" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="15" fill="#9aa3b5">BASS / FILTER</text>
+<circle id="vol_R" cx="982" cy="140" r="42" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<line x1="982" y1="104" x2="982" y2="126.0" stroke="#e6eaf2" stroke-width="5" stroke-linecap="round"/>
+<text x="982" y="206" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="15" fill="#9aa3b5">VOLUME</text>
+<circle id="bass_R" cx="982" cy="270" r="42" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<line x1="982" y1="234" x2="982" y2="256.0" stroke="#e6eaf2" stroke-width="5" stroke-linecap="round"/>
+<text x="982" y="336" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="15" fill="#9aa3b5">BASS / FILTER</text>
+<circle id="bassfilter" cx="903" cy="52" r="20" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<text x="903" y="25" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="15" fill="#9aa3b5">BASS / FILTER</text>
+<line x1="903" y1="75" x2="903" y2="270" stroke="#3a4254" stroke-width="3"/>
+<rect id="crossfader" x="790" y="412" width="220" height="22" rx="11" fill="#262c3a" stroke="#4a5368" stroke-width="3"/>
+<text x="900" y="485" font-family="sans-serif" font-weight="bold" text-anchor="middle" font-size="15" fill="#9aa3b5">CROSSFADER</text>
 </svg>
